@@ -4,6 +4,7 @@
 
 // What's New（トップページと各ページ下部に表示）
 const WHATS_NEW = [
+ { date: "2026-11-23", label: "note", text: "「LIVE FXが止まらない！」を公開しました。", url: "https://note.com/rich_pipit1325/n/n078beb894f5d" },
  { date: "2026-11-16", label: "note", text: "番外編「ソフトシンセがハードに ― Serumが、僕と逆のことをやってた」を公開しました。", url: "https://note.com/rich_pipit1325/n/n4040c0eb754d" },
  { date: "2026-11-16", label: "note", text: "「ランダマイズボタン押しちゃって！」を公開しました。", url: "https://note.com/rich_pipit1325/n/n4e25dc493f20" },
  { date: "2026-11-08", label: "note", text: "番外編「メーカーがハードを『開放』する時代らしい」を公開しました。", url: "https://note.com/rich_pipit1325/n/nd3ac3fad2ed7" },
