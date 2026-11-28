@@ -4,6 +4,7 @@
 
 // What's New（トップページと各ページ下部に表示）
 const WHATS_NEW = [
+ { date: "2026-11-28", label: "web app", text: "手のひらスタジオ「MicroJam Mini」を公開しました。ビート／コード／リードの3種のマシンを連結してジャムできます。", url: "app/microjam-mini/" },
  { date: "2026-11-23", label: "note", text: "「LIVE FXが止まらない！」を公開しました。", url: "https://note.com/rich_pipit1325/n/n078beb894f5d" },
  { date: "2026-11-16", label: "note", text: "番外編「ソフトシンセがハードに ― Serumが、僕と逆のことをやってた」を公開しました。", url: "https://note.com/rich_pipit1325/n/n4040c0eb754d" },
  { date: "2026-11-16", label: "note", text: "「ランダマイズボタン押しちゃって！」を公開しました。", url: "https://note.com/rich_pipit1325/n/n4e25dc493f20" },
@@ -17,6 +18,12 @@ const WHATS_NEW = [
 
 // studio の作品・リンク集（アプリ、動画、note記事など）
 const STUDIO_ITEMS = [
+ {
+  title: "MicroJam Mini",
+  desc: "生成AIに指示して作った、ブラウザでそのまま弾ける手のひらスタジオ。ビート、コード、リードの3種のマシンを何台でも連結してジャムできます。無料・非公式のファンメイドです。",
+  url: "app/microjam-mini/",
+  tag: "web app",
+},
  {
   title: "scatter flutter",
   desc: "生成AIに指示して作った、ブラウザでそのまま弾けるグルーヴボックス。無料・非公式のファンメイドです。",
