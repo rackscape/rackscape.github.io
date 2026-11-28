@@ -4,6 +4,7 @@
 
 // What's New（トップページと各ページ下部に表示）
 const WHATS_NEW = [
+ { date: "2026-11-28", label: "note", text: "「ガジェットシンセ、まとめてみた ― MicroJam Mini」を公開しました。", url: "https://note.com/rich_pipit1325/n/nb3bb7884ddcb" },
  { date: "2026-11-28", label: "web app", text: "手のひらスタジオ「MicroJam Mini」を公開しました。ビート／コード／リードの3種のマシンを連結してジャムできます。", url: "app/microjam-mini/" },
  { date: "2026-11-23", label: "note", text: "「LIVE FXが止まらない！」を公開しました。", url: "https://note.com/rich_pipit1325/n/n078beb894f5d" },
  { date: "2026-11-16", label: "note", text: "番外編「ソフトシンセがハードに ― Serumが、僕と逆のことをやってた」を公開しました。", url: "https://note.com/rich_pipit1325/n/n4040c0eb754d" },
