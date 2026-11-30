@@ -351,20 +351,7 @@ const SHARE_SHELVES = [
   "ownerId": "rackscape",
   "ownerName": "rackscape",
   "ownerShelfNo": 1,
-  "code": "rackscape-01",
-  "snsConsent": true,
-  "story": "ベッドサイドに積んでる本たちです",
-  "snsLinks": {
-   "x": "https://x.com/rackscape_jp",
-   "instagram": "https://www.instagram.com/rackscape.studio/"
-  },
-  "snsLinksPublic": true,
-  "crop": {
-   "x": 0,
-   "y": 0.0635,
-   "w": 0.8682,
-   "h": 0.8544
-  }
+  "code": "rackscape-01"
  },
  {
   "id": "shelf-02",
@@ -481,15 +468,7 @@ const SHARE_SHELVES = [
   "ownerId": "rackscape",
   "ownerName": "rackscape",
   "ownerShelfNo": 2,
-  "code": "rackscape-02",
-  "snsConsent": true,
-  "story": "DTMコーナーの最上段です",
-  "snsLinks": {
-   "x": "https://x.com/rackscape_jp",
-   "instagram": "https://www.instagram.com/rackscape.studio/"
-  },
-  "snsLinksPublic": true,
-  "crop": null
+  "code": "rackscape-02"
  },
  {
   "id": "shelf-03",
@@ -623,20 +602,7 @@ const SHARE_SHELVES = [
   "ownerId": "rackscape",
   "ownerName": "rackscape",
   "ownerShelfNo": 3,
-  "code": "rackscape-03",
-  "snsConsent": true,
-  "story": "最新のビジネス書棚だと思います",
-  "snsLinks": {
-   "x": "https://x.com/rackscape_jp",
-   "instagram": "https://www.instagram.com/rackscape.studio/"
-  },
-  "snsLinksPublic": true,
-  "crop": {
-   "x": 0,
-   "y": 0,
-   "w": 0.9798478370221329,
-   "h": 0.9953289488973066
-  }
+  "code": "rackscape-03"
  },
  {
   "id": "shelf-04",
@@ -1269,15 +1235,7 @@ const SHARE_SHELVES = [
   "ownerId": "rackscape",
   "ownerName": "rackscape",
   "ownerShelfNo": 4,
-  "code": "rackscape-04",
-  "snsConsent": true,
-  "story": "地震のたびにドキドキしてる棚の一番上です",
-  "snsLinks": {
-   "x": "https://x.com/rackscape_jp",
-   "instagram": "https://www.instagram.com/rackscape.studio/"
-  },
-  "snsLinksPublic": true,
-  "crop": null
+  "code": "rackscape-04"
  },
  {
   "id": "shelf-05",
@@ -2181,18 +2139,489 @@ const SHARE_SHELVES = [
   "ownerName": "rackscape",
   "ownerShelfNo": 5,
   "code": "rackscape-05",
+  "snsConsent": false,
+  "crop": {
+   "x": 0.003204719387755102,
+   "y": 0.20341198979591837,
+   "w": 0.9917570153061224,
+   "h": 0.5975446428571429
+  }
+ },
+ {
+  "id": "shelf-06",
+  "kind": "book",
+  "title": "仕事机の上の積読",
+  "photo": "assets/share/shelf-06.jpg",
+  "items": [
+   {
+    "name": "構造と力 記号論を超えて",
+    "author": "浅田 彰",
+    "maker": "",
+    "tags": [
+     "社会"
+    ],
+    "status": "確定",
+    "confidence": "",
+    "note": "",
+    "isbn": "",
+    "url": "",
+    "rakutenUrl": "",
+    "refUrl": "",
+    "refLabel": "",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.023,
+     "y": 0.259,
+     "w": 0.103,
+     "h": 0.563
+    },
+    "visible_author_or_maker": "浅田 彰",
+    "itemNo": 1,
+    "itemCode": "rackscape-06-01",
+    "globalItemNo": 101,
+    "productKey": "name:構造と力 記号論を超えて",
+    "alsoOn": []
+   },
+   {
+    "name": "自由思考",
+    "author": "中村文則",
+    "maker": "",
+    "tags": [
+     "エッセイ"
+    ],
+    "status": "確定",
+    "confidence": "",
+    "note": "",
+    "isbn": "",
+    "url": "",
+    "rakutenUrl": "",
+    "refUrl": "",
+    "refLabel": "",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.08,
+     "y": 0.261,
+     "w": 0.105,
+     "h": 0.574
+    },
+    "visible_author_or_maker": "中村文則",
+    "itemNo": 2,
+    "itemCode": "rackscape-06-02",
+    "globalItemNo": 102,
+    "productKey": "name:自由思考",
+    "alsoOn": []
+   },
+   {
+    "name": "増補 サブカルチャー神話解体",
+    "author": "宮台真司 石原英樹 大塚明子",
+    "maker": "",
+    "tags": [
+     "社会"
+    ],
+    "status": "確定",
+    "confidence": "",
+    "note": "",
+    "isbn": "",
+    "url": "",
+    "rakutenUrl": "",
+    "refUrl": "",
+    "refLabel": "",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.148,
+     "y": 0.268,
+     "w": 0.104,
+     "h": 0.563
+    },
+    "visible_author_or_maker": "宮台真司 石原英樹 大塚明子",
+    "itemNo": 3,
+    "itemCode": "rackscape-06-03",
+    "globalItemNo": 103,
+    "productKey": "name:増補 サブカルチャー神話解体",
+    "alsoOn": []
+   },
+   {
+    "name": "失敗の本質 日本軍の組織論的研究",
+    "author": "戸部良一 寺本義也 鎌田伸一 杉之尾孝生 村井友秀 野中郁次郎",
+    "maker": "",
+    "tags": [
+     "社会"
+    ],
+    "status": "確定",
+    "confidence": "",
+    "note": "",
+    "isbn": "",
+    "url": "",
+    "rakutenUrl": "",
+    "refUrl": "",
+    "refLabel": "",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.233,
+     "y": 0.254,
+     "w": 0.08,
+     "h": 0.581
+    },
+    "visible_author_or_maker": "戸部良一 寺本義也 鎌田伸一 杉之尾孝生 村井友秀 野中郁次郎",
+    "itemNo": 4,
+    "itemCode": "rackscape-06-04",
+    "globalItemNo": 104,
+    "productKey": "name:失敗の本質 日本軍の組織論的研究",
+    "alsoOn": []
+   },
+   {
+    "name": "アメリカ海兵隊",
+    "author": "野中郁次郎",
+    "maker": "",
+    "tags": [
+     "社会"
+    ],
+    "status": "確定",
+    "confidence": "",
+    "note": "",
+    "isbn": "",
+    "url": "",
+    "rakutenUrl": "",
+    "refUrl": "",
+    "refLabel": "",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.292,
+     "y": 0.169,
+     "w": 0.065,
+     "h": 0.669
+    },
+    "visible_author_or_maker": "野中郁次郎",
+    "itemNo": 5,
+    "itemCode": "rackscape-06-05",
+    "globalItemNo": 105,
+    "productKey": "name:アメリカ海兵隊",
+    "alsoOn": []
+   },
+   {
+    "name": "論理的思考とは何か",
+    "author": "渡邉雅子",
+    "maker": "",
+    "tags": [
+     "実用"
+    ],
+    "status": "確定",
+    "confidence": "",
+    "note": "",
+    "isbn": "",
+    "url": "",
+    "rakutenUrl": "",
+    "refUrl": "",
+    "refLabel": "",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.342,
+     "y": 0.171,
+     "w": 0.049,
+     "h": 0.657
+    },
+    "visible_author_or_maker": "渡邉雅子",
+    "itemNo": 6,
+    "itemCode": "rackscape-06-06",
+    "globalItemNo": 106,
+    "productKey": "name:論理的思考とは何か",
+    "alsoOn": []
+   },
+   {
+    "name": "教養主義の没落",
+    "author": "竹内 洋",
+    "maker": "",
+    "tags": [
+     "社会"
+    ],
+    "status": "確定",
+    "confidence": "",
+    "note": "",
+    "isbn": "",
+    "url": "",
+    "rakutenUrl": "",
+    "refUrl": "",
+    "refLabel": "",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.381,
+     "y": 0.171,
+     "w": 0.055,
+     "h": 0.66
+    },
+    "visible_author_or_maker": "竹内 洋",
+    "itemNo": 7,
+    "itemCode": "rackscape-06-07",
+    "globalItemNo": 107,
+    "productKey": "name:教養主義の没落",
+    "alsoOn": []
+   },
+   {
+    "name": "世界はデザインでできている",
+    "author": "秋山具義",
+    "maker": "",
+    "tags": [
+     "実用"
+    ],
+    "status": "確定",
+    "confidence": "",
+    "note": "",
+    "isbn": "",
+    "url": "",
+    "rakutenUrl": "",
+    "refUrl": "",
+    "refLabel": "",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.429,
+     "y": 0.173,
+     "w": 0.052,
+     "h": 0.657
+    },
+    "visible_author_or_maker": "秋山具義",
+    "itemNo": 8,
+    "itemCode": "rackscape-06-08",
+    "globalItemNo": 108,
+    "productKey": "name:世界はデザインでできている",
+    "alsoOn": []
+   },
+   {
+    "name": "地域の課題を解決する クリエイティブディレクション術",
+    "author": "田中淳一",
+    "maker": "",
+    "tags": [
+     "実用"
+    ],
+    "status": "確定",
+    "confidence": "",
+    "note": "",
+    "isbn": "",
+    "url": "",
+    "rakutenUrl": "",
+    "refUrl": "",
+    "refLabel": "",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.469,
+     "y": 0.104,
+     "w": 0.099,
+     "h": 0.739
+    },
+    "visible_author_or_maker": "田中淳一",
+    "itemNo": 9,
+    "itemCode": "rackscape-06-09",
+    "globalItemNo": 109,
+    "productKey": "name:地域の課題を解決する クリエイティブディレクション術",
+    "alsoOn": []
+   },
+   {
+    "name": "いまこそ、本物のサステナビリティ経営の話をしよう",
+    "author": "山口周×磯貝友紀",
+    "maker": "",
+    "tags": [
+     "ビジネス"
+    ],
+    "status": "確定",
+    "confidence": "",
+    "note": "",
+    "isbn": "",
+    "url": "",
+    "rakutenUrl": "",
+    "refUrl": "",
+    "refLabel": "",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.56,
+     "y": 0.097,
+     "w": 0.103,
+     "h": 0.759
+    },
+    "visible_author_or_maker": "山口周×磯貝友紀",
+    "itemNo": 10,
+    "itemCode": "rackscape-06-10",
+    "globalItemNo": 110,
+    "productKey": "name:いまこそ、本物のサステナビリティ経営の話をしよう",
+    "alsoOn": []
+   },
+   {
+    "name": "集団浅慮 「優秀だった男たち」はなぜ道を誤るのか？",
+    "author": "古賀史健",
+    "maker": "",
+    "tags": [
+     "ビジネス"
+    ],
+    "status": "確定",
+    "confidence": "",
+    "note": "",
+    "isbn": "",
+    "url": "",
+    "rakutenUrl": "",
+    "refUrl": "",
+    "refLabel": "",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.642,
+     "y": 0.096,
+     "w": 0.113,
+     "h": 0.756
+    },
+    "visible_author_or_maker": "古賀史健",
+    "itemNo": 11,
+    "itemCode": "rackscape-06-11",
+    "globalItemNo": 111,
+    "productKey": "name:集団浅慮 「優秀だった男たち」はなぜ道を誤るのか？",
+    "alsoOn": []
+   },
+   {
+    "name": "実況できてない件！？ NHK こころをよむ",
+    "author": "清野茂樹",
+    "maker": "",
+    "tags": [
+     "実用"
+    ],
+    "status": "確定",
+    "confidence": "",
+    "note": "",
+    "isbn": "",
+    "url": "",
+    "rakutenUrl": "",
+    "refUrl": "",
+    "refLabel": "",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.718,
+     "y": 0.008,
+     "w": 0.087,
+     "h": 0.838
+    },
+    "visible_author_or_maker": "清野茂樹",
+    "itemNo": 12,
+    "itemCode": "rackscape-06-12",
+    "globalItemNo": 112,
+    "productKey": "name:実況できてない件！？ NHK こころをよむ",
+    "alsoOn": []
+   },
+   {
+    "name": "〈きゅんメロ〉の法則 日本人が好きすぎる、あのコード進行に乗せて",
+    "author": "スージー鈴木",
+    "maker": "",
+    "tags": [
+     "音楽"
+    ],
+    "status": "確定",
+    "confidence": "",
+    "note": "",
+    "isbn": "",
+    "url": "",
+    "rakutenUrl": "",
+    "refUrl": "",
+    "refLabel": "",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.768,
+     "y": 0.004,
+     "w": 0.114,
+     "h": 0.844
+    },
+    "visible_author_or_maker": "スージー鈴木",
+    "itemNo": 13,
+    "itemCode": "rackscape-06-13",
+    "globalItemNo": 113,
+    "productKey": "name:〈きゅんメロ〉の法則 日本人が好きすぎる、あのコード進行に乗せて",
+    "alsoOn": []
+   },
+   {
+    "name": "イントロの法則80's 沢田研二から大滝詠一まで",
+    "author": "スージー鈴木",
+    "maker": "",
+    "tags": [
+     "音楽"
+    ],
+    "status": "確定",
+    "confidence": "",
+    "note": "",
+    "isbn": "",
+    "url": "",
+    "rakutenUrl": "",
+    "refUrl": "",
+    "refLabel": "",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.841,
+     "y": 0.16,
+     "w": 0.095,
+     "h": 0.656
+    },
+    "visible_author_or_maker": "スージー鈴木",
+    "itemNo": 14,
+    "itemCode": "rackscape-06-14",
+    "globalItemNo": 114,
+    "productKey": "name:イントロの法則80's 沢田研二から大滝詠一まで",
+    "alsoOn": []
+   }
+  ],
+  "unknown": [
+   "背景上部・奥にぼやけて写っている本棚の書籍群"
+  ],
+  "globalNo": 6,
+  "ownerId": "rackscape",
+  "ownerName": "rackscape",
+  "ownerShelfNo": 6,
+  "code": "rackscape-06",
   "snsConsent": true,
-  "story": "選手名鑑はもっと昔のやつもどっかにあるはず",
+  "story": "2026/11/30現在の仕事机の上に積んである本たちです",
   "snsLinks": {
    "x": "https://x.com/rackscape_jp",
    "instagram": "https://www.instagram.com/rackscape.studio/"
   },
   "snsLinksPublic": true,
   "crop": {
-   "x": 0.003204719387755102,
-   "y": 0.20341198979591837,
-   "w": 0.9917570153061224,
-   "h": 0.5975446428571429
+   "x": 0,
+   "y": 0,
+   "w": 1,
+   "h": 1
   }
  }
 ];
@@ -4096,6 +4525,272 @@ const PRODUCTS = [
    "rackscape-05-35"
   ],
   "shelfCount": 1
+ },
+ {
+  "productKey": "name:構造と力 記号論を超えて",
+  "name": "構造と力 記号論を超えて",
+  "author": "浅田 彰",
+  "maker": "",
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "refUrl": "",
+  "refLabel": "",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-01"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "name:自由思考",
+  "name": "自由思考",
+  "author": "中村文則",
+  "maker": "",
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "refUrl": "",
+  "refLabel": "",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-02"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "name:増補 サブカルチャー神話解体",
+  "name": "増補 サブカルチャー神話解体",
+  "author": "宮台真司 石原英樹 大塚明子",
+  "maker": "",
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "refUrl": "",
+  "refLabel": "",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-03"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "name:失敗の本質 日本軍の組織論的研究",
+  "name": "失敗の本質 日本軍の組織論的研究",
+  "author": "戸部良一 寺本義也 鎌田伸一 杉之尾孝生 村井友秀 野中郁次郎",
+  "maker": "",
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "refUrl": "",
+  "refLabel": "",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-04"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "name:アメリカ海兵隊",
+  "name": "アメリカ海兵隊",
+  "author": "野中郁次郎",
+  "maker": "",
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "refUrl": "",
+  "refLabel": "",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-05"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "name:論理的思考とは何か",
+  "name": "論理的思考とは何か",
+  "author": "渡邉雅子",
+  "maker": "",
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "refUrl": "",
+  "refLabel": "",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-06"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "name:教養主義の没落",
+  "name": "教養主義の没落",
+  "author": "竹内 洋",
+  "maker": "",
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "refUrl": "",
+  "refLabel": "",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-07"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "name:世界はデザインでできている",
+  "name": "世界はデザインでできている",
+  "author": "秋山具義",
+  "maker": "",
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "refUrl": "",
+  "refLabel": "",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-08"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "name:地域の課題を解決する クリエイティブディレクション術",
+  "name": "地域の課題を解決する クリエイティブディレクション術",
+  "author": "田中淳一",
+  "maker": "",
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "refUrl": "",
+  "refLabel": "",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-09"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "name:いまこそ、本物のサステナビリティ経営の話をしよう",
+  "name": "いまこそ、本物のサステナビリティ経営の話をしよう",
+  "author": "山口周×磯貝友紀",
+  "maker": "",
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "refUrl": "",
+  "refLabel": "",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-10"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "name:集団浅慮 「優秀だった男たち」はなぜ道を誤るのか？",
+  "name": "集団浅慮 「優秀だった男たち」はなぜ道を誤るのか？",
+  "author": "古賀史健",
+  "maker": "",
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "refUrl": "",
+  "refLabel": "",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-11"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "name:実況できてない件！？ NHK こころをよむ",
+  "name": "実況できてない件！？ NHK こころをよむ",
+  "author": "清野茂樹",
+  "maker": "",
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "refUrl": "",
+  "refLabel": "",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-12"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "name:〈きゅんメロ〉の法則 日本人が好きすぎる、あのコード進行に乗せて",
+  "name": "〈きゅんメロ〉の法則 日本人が好きすぎる、あのコード進行に乗せて",
+  "author": "スージー鈴木",
+  "maker": "",
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "refUrl": "",
+  "refLabel": "",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-13"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "name:イントロの法則80's 沢田研二から大滝詠一まで",
+  "name": "イントロの法則80's 沢田研二から大滝詠一まで",
+  "author": "スージー鈴木",
+  "maker": "",
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "refUrl": "",
+  "refLabel": "",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-14"
+  ],
+  "shelfCount": 1
  }
 ];
 const ITEM_INDEX = [
@@ -5708,6 +6403,230 @@ const ITEM_INDEX = [
   "url": "",
   "rakutenUrl": "",
   "productKey": "name:サブロー ボブルヘッドフィギュア"
+ },
+ {
+  "itemCode": "rackscape-06-01",
+  "globalItemNo": 101,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "構造と力 記号論を超えて",
+  "author": "浅田 彰",
+  "maker": "",
+  "tags": [
+   "社会"
+  ],
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "productKey": "name:構造と力 記号論を超えて"
+ },
+ {
+  "itemCode": "rackscape-06-02",
+  "globalItemNo": 102,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "自由思考",
+  "author": "中村文則",
+  "maker": "",
+  "tags": [
+   "エッセイ"
+  ],
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "productKey": "name:自由思考"
+ },
+ {
+  "itemCode": "rackscape-06-03",
+  "globalItemNo": 103,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "増補 サブカルチャー神話解体",
+  "author": "宮台真司 石原英樹 大塚明子",
+  "maker": "",
+  "tags": [
+   "社会"
+  ],
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "productKey": "name:増補 サブカルチャー神話解体"
+ },
+ {
+  "itemCode": "rackscape-06-04",
+  "globalItemNo": 104,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "失敗の本質 日本軍の組織論的研究",
+  "author": "戸部良一 寺本義也 鎌田伸一 杉之尾孝生 村井友秀 野中郁次郎",
+  "maker": "",
+  "tags": [
+   "社会"
+  ],
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "productKey": "name:失敗の本質 日本軍の組織論的研究"
+ },
+ {
+  "itemCode": "rackscape-06-05",
+  "globalItemNo": 105,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "アメリカ海兵隊",
+  "author": "野中郁次郎",
+  "maker": "",
+  "tags": [
+   "社会"
+  ],
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "productKey": "name:アメリカ海兵隊"
+ },
+ {
+  "itemCode": "rackscape-06-06",
+  "globalItemNo": 106,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "論理的思考とは何か",
+  "author": "渡邉雅子",
+  "maker": "",
+  "tags": [
+   "実用"
+  ],
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "productKey": "name:論理的思考とは何か"
+ },
+ {
+  "itemCode": "rackscape-06-07",
+  "globalItemNo": 107,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "教養主義の没落",
+  "author": "竹内 洋",
+  "maker": "",
+  "tags": [
+   "社会"
+  ],
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "productKey": "name:教養主義の没落"
+ },
+ {
+  "itemCode": "rackscape-06-08",
+  "globalItemNo": 108,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "世界はデザインでできている",
+  "author": "秋山具義",
+  "maker": "",
+  "tags": [
+   "実用"
+  ],
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "productKey": "name:世界はデザインでできている"
+ },
+ {
+  "itemCode": "rackscape-06-09",
+  "globalItemNo": 109,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "地域の課題を解決する クリエイティブディレクション術",
+  "author": "田中淳一",
+  "maker": "",
+  "tags": [
+   "実用"
+  ],
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "productKey": "name:地域の課題を解決する クリエイティブディレクション術"
+ },
+ {
+  "itemCode": "rackscape-06-10",
+  "globalItemNo": 110,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "いまこそ、本物のサステナビリティ経営の話をしよう",
+  "author": "山口周×磯貝友紀",
+  "maker": "",
+  "tags": [
+   "ビジネス"
+  ],
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "productKey": "name:いまこそ、本物のサステナビリティ経営の話をしよう"
+ },
+ {
+  "itemCode": "rackscape-06-11",
+  "globalItemNo": 111,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "集団浅慮 「優秀だった男たち」はなぜ道を誤るのか？",
+  "author": "古賀史健",
+  "maker": "",
+  "tags": [
+   "ビジネス"
+  ],
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "productKey": "name:集団浅慮 「優秀だった男たち」はなぜ道を誤るのか？"
+ },
+ {
+  "itemCode": "rackscape-06-12",
+  "globalItemNo": 112,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "実況できてない件！？ NHK こころをよむ",
+  "author": "清野茂樹",
+  "maker": "",
+  "tags": [
+   "実用"
+  ],
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "productKey": "name:実況できてない件！？ NHK こころをよむ"
+ },
+ {
+  "itemCode": "rackscape-06-13",
+  "globalItemNo": 113,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "〈きゅんメロ〉の法則 日本人が好きすぎる、あのコード進行に乗せて",
+  "author": "スージー鈴木",
+  "maker": "",
+  "tags": [
+   "音楽"
+  ],
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "productKey": "name:〈きゅんメロ〉の法則 日本人が好きすぎる、あのコード進行に乗せて"
+ },
+ {
+  "itemCode": "rackscape-06-14",
+  "globalItemNo": 114,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "イントロの法則80's 沢田研二から大滝詠一まで",
+  "author": "スージー鈴木",
+  "maker": "",
+  "tags": [
+   "音楽"
+  ],
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "productKey": "name:イントロの法則80's 沢田研二から大滝詠一まで"
  }
 ];
 // [/share:auto]
