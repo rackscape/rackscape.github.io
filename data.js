@@ -2244,6 +2244,450 @@ const SHARE_SHELVES = [
    "w": 0.9917570153061224,
    "h": 0.5975446428571429
   }
+ },
+ {
+  "id": "shelf-06",
+  "kind": "book",
+  "title": "仕事机の積読たち",
+  "photo": "assets/share/shelf-06.jpg",
+  "items": [
+   {
+    "name": "構造と力 記号論を超えて",
+    "author": "浅田彰",
+    "maker": "",
+    "tags": [
+     "社会"
+    ],
+    "status": "確定",
+    "note": "",
+    "isbn": "",
+    "url": "",
+    "rakutenUrl": "",
+    "refUrl": "https://ja.wikipedia.org/wiki/%E6%B5%85%E7%94%B0%E5%BD%B0",
+    "refLabel": "Wikipedia（著者：浅田彰）",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.006,
+     "y": 0.308,
+     "w": 0.101,
+     "h": 0.651
+    },
+    "itemNo": 1,
+    "itemCode": "rackscape-06-01",
+    "globalItemNo": 101,
+    "productKey": "name:構造と力 記号論を超えて",
+    "alsoOn": []
+   },
+   {
+    "name": "自由思考",
+    "author": "中村文則",
+    "maker": "",
+    "tags": [
+     "エッセイ"
+    ],
+    "status": "確定",
+    "note": "",
+    "isbn": "9784309028149",
+    "url": "https://www.amazon.co.jp/dp/4309028144?tag=rackscape-22",
+    "rakutenUrl": "",
+    "refUrl": "https://ja.wikipedia.org/wiki/%E4%B8%AD%E6%9D%91%E6%96%87%E5%89%87",
+    "refLabel": "Wikipedia（著者：中村文則）",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.067,
+     "y": 0.308,
+     "w": 0.108,
+     "h": 0.669
+    },
+    "itemNo": 2,
+    "itemCode": "rackscape-06-02",
+    "globalItemNo": 102,
+    "productKey": "isbn:9784309028149",
+    "alsoOn": []
+   },
+   {
+    "name": "増補 サブカルチャー神話解体",
+    "author": "宮台真司 石原英樹 大塚明子",
+    "maker": "",
+    "tags": [
+     "社会"
+    ],
+    "status": "確定",
+    "note": "",
+    "isbn": "9784480423078",
+    "url": "https://www.amazon.co.jp/dp/4480423079?tag=rackscape-22",
+    "rakutenUrl": "",
+    "refUrl": "",
+    "refLabel": "",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.142,
+     "y": 0.316,
+     "w": 0.113,
+     "h": 0.654
+    },
+    "itemNo": 3,
+    "itemCode": "rackscape-06-03",
+    "globalItemNo": 103,
+    "productKey": "isbn:9784480423078",
+    "alsoOn": []
+   },
+   {
+    "name": "失敗の本質 日本軍の組織論的研究",
+    "author": "戸部良一 寺本義也 鎌田伸一 杉之尾孝生 村井友秀 野中郁次郎",
+    "maker": "",
+    "tags": [
+     "社会"
+    ],
+    "status": "確定",
+    "note": "",
+    "isbn": "",
+    "url": "",
+    "rakutenUrl": "",
+    "refUrl": "",
+    "refLabel": "",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.23,
+     "y": 0.304,
+     "w": 0.091,
+     "h": 0.67
+    },
+    "itemNo": 4,
+    "itemCode": "rackscape-06-04",
+    "globalItemNo": 104,
+    "productKey": "name:失敗の本質 日本軍の組織論的研究",
+    "alsoOn": []
+   },
+   {
+    "name": "アメリカ海兵隊",
+    "author": "野中郁次郎",
+    "maker": "",
+    "tags": [
+     "社会"
+    ],
+    "status": "確定",
+    "note": "",
+    "isbn": "",
+    "url": "",
+    "rakutenUrl": "",
+    "refUrl": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%B5%B7%E5%85%B5%E9%9A%8A",
+    "refLabel": "Wikipedia（作品：アメリカ海兵隊）",
+    "ref2Url": "https://ja.wikipedia.org/wiki/%E9%87%8E%E4%B8%AD%E9%83%81%E6%AC%A1%E9%83%8E",
+    "ref2Label": "Wikipedia（著者：野中郁次郎）",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.301,
+     "y": 0.203,
+     "w": 0.069,
+     "h": 0.776
+    },
+    "itemNo": 5,
+    "itemCode": "rackscape-06-05",
+    "globalItemNo": 105,
+    "productKey": "name:アメリカ海兵隊",
+    "alsoOn": []
+   },
+   {
+    "name": "論理的思考とは何か",
+    "author": "渡邉雅子",
+    "maker": "",
+    "tags": [
+     "実用"
+    ],
+    "status": "確定",
+    "note": "",
+    "isbn": "",
+    "url": "",
+    "rakutenUrl": "",
+    "refUrl": "",
+    "refLabel": "",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.35,
+     "y": 0.207,
+     "w": 0.053,
+     "h": 0.759
+    },
+    "itemNo": 6,
+    "itemCode": "rackscape-06-06",
+    "globalItemNo": 106,
+    "productKey": "name:論理的思考とは何か",
+    "alsoOn": []
+   },
+   {
+    "name": "教養主義の没落",
+    "author": "竹内洋",
+    "maker": "",
+    "tags": [
+     "社会"
+    ],
+    "status": "確定",
+    "note": "",
+    "isbn": "",
+    "url": "",
+    "rakutenUrl": "",
+    "refUrl": "https://ja.wikipedia.org/wiki/%E7%AB%B9%E5%86%85%E6%B4%8B",
+    "refLabel": "Wikipedia（著者：竹内洋）",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.392,
+     "y": 0.207,
+     "w": 0.059,
+     "h": 0.759
+    },
+    "itemNo": 7,
+    "itemCode": "rackscape-06-07",
+    "globalItemNo": 107,
+    "productKey": "name:教養主義の没落",
+    "alsoOn": []
+   },
+   {
+    "name": "世界はデザインでできている",
+    "author": "秋山具義",
+    "maker": "",
+    "tags": [
+     "実用"
+    ],
+    "status": "確定",
+    "note": "",
+    "isbn": "",
+    "url": "",
+    "rakutenUrl": "",
+    "refUrl": "https://ja.wikipedia.org/wiki/%E7%A7%8B%E5%B1%B1%E5%85%B7%E7%BE%A9",
+    "refLabel": "Wikipedia（著者：秋山具義）",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.447,
+     "y": 0.21,
+     "w": 0.054,
+     "h": 0.755
+    },
+    "itemNo": 8,
+    "itemCode": "rackscape-06-08",
+    "globalItemNo": 108,
+    "productKey": "name:世界はデザインでできている",
+    "alsoOn": []
+   },
+   {
+    "name": "地域の課題を解決する クリエイティブディレクション術",
+    "author": "田中淳一",
+    "maker": "",
+    "tags": [
+     "ビジネス"
+    ],
+    "status": "確定",
+    "note": "",
+    "isbn": "9784883355297",
+    "url": "https://www.amazon.co.jp/dp/4883355292?tag=rackscape-22",
+    "rakutenUrl": "",
+    "refUrl": "",
+    "refLabel": "",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.497,
+     "y": 0.131,
+     "w": 0.098,
+     "h": 0.844
+    },
+    "itemNo": 9,
+    "itemCode": "rackscape-06-09",
+    "globalItemNo": 109,
+    "productKey": "isbn:9784883355297",
+    "alsoOn": []
+   },
+   {
+    "name": "いまこそ、本物のサステナビリティ経営の話をしよう",
+    "author": "山口周×磯貝友紀",
+    "maker": "",
+    "tags": [
+     "ビジネス"
+    ],
+    "status": "確定",
+    "note": "",
+    "isbn": "9784065403884",
+    "url": "https://www.amazon.co.jp/dp/406540388X?tag=rackscape-22",
+    "rakutenUrl": "",
+    "refUrl": "",
+    "refLabel": "",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.589,
+     "y": 0.129,
+     "w": 0.111,
+     "h": 0.866
+    },
+    "itemNo": 10,
+    "itemCode": "rackscape-06-10",
+    "globalItemNo": 110,
+    "productKey": "isbn:9784065403884",
+    "alsoOn": []
+   },
+   {
+    "name": "集団浅慮 「優秀だった男たち」はなぜ道を誤るのか？",
+    "author": "古賀史健",
+    "maker": "",
+    "tags": [
+     "ビジネス"
+    ],
+    "status": "確定",
+    "note": "",
+    "isbn": "",
+    "url": "",
+    "rakutenUrl": "",
+    "refUrl": "https://ja.wikipedia.org/wiki/%E5%8F%A4%E8%B3%80%E5%8F%B2%E5%81%A5",
+    "refLabel": "Wikipedia（著者：古賀史健）",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.68,
+     "y": 0.126,
+     "w": 0.119,
+     "h": 0.865
+    },
+    "itemNo": 11,
+    "itemCode": "rackscape-06-11",
+    "globalItemNo": 111,
+    "productKey": "name:集団浅慮 「優秀だった男たち」はなぜ道を誤るのか？",
+    "alsoOn": []
+   },
+   {
+    "name": "実況ってなんだ!?",
+    "author": "清野茂樹",
+    "maker": "",
+    "tags": [
+     "テキスト"
+    ],
+    "status": "確定",
+    "note": "上部にNHKテキスト「こころをよむ」、帯に大きく「実況ってなんだ!?」と記載",
+    "isbn": "",
+    "url": "",
+    "rakutenUrl": "",
+    "refUrl": "https://ja.wikipedia.org/wiki/%E6%B8%85%E9%87%8E%E8%8C%82%E6%A8%B9",
+    "refLabel": "Wikipedia（著者：清野茂樹）",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.761,
+     "y": 0.019,
+     "w": 0.095,
+     "h": 0.97
+    },
+    "itemNo": 12,
+    "itemCode": "rackscape-06-12",
+    "globalItemNo": 112,
+    "productKey": "name:実況ってなんだ!?",
+    "alsoOn": []
+   },
+   {
+    "name": "〈きゅんメロ〉の法則 日本人が好きすぎる、あのコード進行に乗せて",
+    "author": "スージー鈴木",
+    "maker": "",
+    "tags": [
+     "音楽"
+    ],
+    "status": "確定",
+    "note": "",
+    "isbn": "9784845639984",
+    "url": "https://www.amazon.co.jp/dp/484563998X?tag=rackscape-22",
+    "rakutenUrl": "",
+    "refUrl": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%BC%E3%82%B8%E3%83%BC%E9%88%B4%E6%9C%A8",
+    "refLabel": "Wikipedia（著者：スージー鈴木）",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.807,
+     "y": 0.013,
+     "w": 0.129,
+     "h": 0.977
+    },
+    "itemNo": 13,
+    "itemCode": "rackscape-06-13",
+    "globalItemNo": 113,
+    "productKey": "isbn:9784845639984",
+    "alsoOn": []
+   },
+   {
+    "name": "イントロの法則80's 沢田研二から大滝詠一まで",
+    "author": "スージー鈴木",
+    "maker": "",
+    "tags": [
+     "音楽"
+    ],
+    "status": "確定",
+    "note": "",
+    "isbn": "",
+    "url": "",
+    "rakutenUrl": "",
+    "refUrl": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%BC%E3%82%B8%E3%83%BC%E9%88%B4%E6%9C%A8",
+    "refLabel": "Wikipedia（著者：スージー鈴木）",
+    "ref2Url": "",
+    "ref2Label": "",
+    "publisherUrl": "",
+    "publisherLabel": "",
+    "bbox": {
+     "x": 0.888,
+     "y": 0.197,
+     "w": 0.103,
+     "h": 0.762
+    },
+    "itemNo": 14,
+    "itemCode": "rackscape-06-14",
+    "globalItemNo": 114,
+    "productKey": "name:イントロの法則80's 沢田研二から大滝詠一まで",
+    "alsoOn": []
+   }
+  ],
+  "unknown": [
+   "背後にぼやけて写っている本棚および本群"
+  ],
+  "globalNo": 6,
+  "ownerId": "rackscape",
+  "ownerName": "rackscape",
+  "ownerShelfNo": 6,
+  "code": "rackscape-06",
+  "snsConsent": true,
+  "story": "2026/11/30時点の仕事机に積まれてる本です",
+  "snsLinks": {
+   "x": "https://x.com/rackscape_jp",
+   "instagram": "https://www.instagram.com/rackscape.studio/"
+  },
+  "snsLinksPublic": true,
+  "crop": null
  }
 ];
 const PRODUCTS = [
@@ -4146,6 +4590,272 @@ const PRODUCTS = [
    "rackscape-05-35"
   ],
   "shelfCount": 1
+ },
+ {
+  "productKey": "name:構造と力 記号論を超えて",
+  "name": "構造と力 記号論を超えて",
+  "author": "浅田彰",
+  "maker": "",
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "refUrl": "https://ja.wikipedia.org/wiki/%E6%B5%85%E7%94%B0%E5%BD%B0",
+  "refLabel": "Wikipedia（著者：浅田彰）",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-01"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "isbn:9784309028149",
+  "name": "自由思考",
+  "author": "中村文則",
+  "maker": "",
+  "isbn": "9784309028149",
+  "url": "https://www.amazon.co.jp/dp/4309028144?tag=rackscape-22",
+  "rakutenUrl": "",
+  "refUrl": "https://ja.wikipedia.org/wiki/%E4%B8%AD%E6%9D%91%E6%96%87%E5%89%87",
+  "refLabel": "Wikipedia（著者：中村文則）",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-02"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "isbn:9784480423078",
+  "name": "増補 サブカルチャー神話解体",
+  "author": "宮台真司 石原英樹 大塚明子",
+  "maker": "",
+  "isbn": "9784480423078",
+  "url": "https://www.amazon.co.jp/dp/4480423079?tag=rackscape-22",
+  "rakutenUrl": "",
+  "refUrl": "",
+  "refLabel": "",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-03"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "name:失敗の本質 日本軍の組織論的研究",
+  "name": "失敗の本質 日本軍の組織論的研究",
+  "author": "戸部良一 寺本義也 鎌田伸一 杉之尾孝生 村井友秀 野中郁次郎",
+  "maker": "",
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "refUrl": "",
+  "refLabel": "",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-04"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "name:アメリカ海兵隊",
+  "name": "アメリカ海兵隊",
+  "author": "野中郁次郎",
+  "maker": "",
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "refUrl": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%B5%B7%E5%85%B5%E9%9A%8A",
+  "refLabel": "Wikipedia（作品：アメリカ海兵隊）",
+  "ref2Url": "https://ja.wikipedia.org/wiki/%E9%87%8E%E4%B8%AD%E9%83%81%E6%AC%A1%E9%83%8E",
+  "ref2Label": "Wikipedia（著者：野中郁次郎）",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-05"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "name:論理的思考とは何か",
+  "name": "論理的思考とは何か",
+  "author": "渡邉雅子",
+  "maker": "",
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "refUrl": "",
+  "refLabel": "",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-06"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "name:教養主義の没落",
+  "name": "教養主義の没落",
+  "author": "竹内洋",
+  "maker": "",
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "refUrl": "https://ja.wikipedia.org/wiki/%E7%AB%B9%E5%86%85%E6%B4%8B",
+  "refLabel": "Wikipedia（著者：竹内洋）",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-07"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "name:世界はデザインでできている",
+  "name": "世界はデザインでできている",
+  "author": "秋山具義",
+  "maker": "",
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "refUrl": "https://ja.wikipedia.org/wiki/%E7%A7%8B%E5%B1%B1%E5%85%B7%E7%BE%A9",
+  "refLabel": "Wikipedia（著者：秋山具義）",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-08"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "isbn:9784883355297",
+  "name": "地域の課題を解決する クリエイティブディレクション術",
+  "author": "田中淳一",
+  "maker": "",
+  "isbn": "9784883355297",
+  "url": "https://www.amazon.co.jp/dp/4883355292?tag=rackscape-22",
+  "rakutenUrl": "",
+  "refUrl": "",
+  "refLabel": "",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-09"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "isbn:9784065403884",
+  "name": "いまこそ、本物のサステナビリティ経営の話をしよう",
+  "author": "山口周×磯貝友紀",
+  "maker": "",
+  "isbn": "9784065403884",
+  "url": "https://www.amazon.co.jp/dp/406540388X?tag=rackscape-22",
+  "rakutenUrl": "",
+  "refUrl": "",
+  "refLabel": "",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-10"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "name:集団浅慮 「優秀だった男たち」はなぜ道を誤るのか？",
+  "name": "集団浅慮 「優秀だった男たち」はなぜ道を誤るのか？",
+  "author": "古賀史健",
+  "maker": "",
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "refUrl": "https://ja.wikipedia.org/wiki/%E5%8F%A4%E8%B3%80%E5%8F%B2%E5%81%A5",
+  "refLabel": "Wikipedia（著者：古賀史健）",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-11"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "name:実況ってなんだ!?",
+  "name": "実況ってなんだ!?",
+  "author": "清野茂樹",
+  "maker": "",
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "refUrl": "https://ja.wikipedia.org/wiki/%E6%B8%85%E9%87%8E%E8%8C%82%E6%A8%B9",
+  "refLabel": "Wikipedia（著者：清野茂樹）",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-12"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "isbn:9784845639984",
+  "name": "〈きゅんメロ〉の法則 日本人が好きすぎる、あのコード進行に乗せて",
+  "author": "スージー鈴木",
+  "maker": "",
+  "isbn": "9784845639984",
+  "url": "https://www.amazon.co.jp/dp/484563998X?tag=rackscape-22",
+  "rakutenUrl": "",
+  "refUrl": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%BC%E3%82%B8%E3%83%BC%E9%88%B4%E6%9C%A8",
+  "refLabel": "Wikipedia（著者：スージー鈴木）",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-13"
+  ],
+  "shelfCount": 1
+ },
+ {
+  "productKey": "name:イントロの法則80's 沢田研二から大滝詠一まで",
+  "name": "イントロの法則80's 沢田研二から大滝詠一まで",
+  "author": "スージー鈴木",
+  "maker": "",
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "refUrl": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%BC%E3%82%B8%E3%83%BC%E9%88%B4%E6%9C%A8",
+  "refLabel": "Wikipedia（著者：スージー鈴木）",
+  "ref2Url": "",
+  "ref2Label": "",
+  "publisherUrl": "",
+  "publisherLabel": "",
+  "appearsIn": [
+   "rackscape-06-14"
+  ],
+  "shelfCount": 1
  }
 ];
 const ITEM_INDEX = [
@@ -5758,6 +6468,230 @@ const ITEM_INDEX = [
   "url": "",
   "rakutenUrl": "",
   "productKey": "name:サブロー ボブルヘッドフィギュア"
+ },
+ {
+  "itemCode": "rackscape-06-01",
+  "globalItemNo": 101,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "構造と力 記号論を超えて",
+  "author": "浅田彰",
+  "maker": "",
+  "tags": [
+   "社会"
+  ],
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "productKey": "name:構造と力 記号論を超えて"
+ },
+ {
+  "itemCode": "rackscape-06-02",
+  "globalItemNo": 102,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "自由思考",
+  "author": "中村文則",
+  "maker": "",
+  "tags": [
+   "エッセイ"
+  ],
+  "isbn": "9784309028149",
+  "url": "https://www.amazon.co.jp/dp/4309028144?tag=rackscape-22",
+  "rakutenUrl": "",
+  "productKey": "isbn:9784309028149"
+ },
+ {
+  "itemCode": "rackscape-06-03",
+  "globalItemNo": 103,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "増補 サブカルチャー神話解体",
+  "author": "宮台真司 石原英樹 大塚明子",
+  "maker": "",
+  "tags": [
+   "社会"
+  ],
+  "isbn": "9784480423078",
+  "url": "https://www.amazon.co.jp/dp/4480423079?tag=rackscape-22",
+  "rakutenUrl": "",
+  "productKey": "isbn:9784480423078"
+ },
+ {
+  "itemCode": "rackscape-06-04",
+  "globalItemNo": 104,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "失敗の本質 日本軍の組織論的研究",
+  "author": "戸部良一 寺本義也 鎌田伸一 杉之尾孝生 村井友秀 野中郁次郎",
+  "maker": "",
+  "tags": [
+   "社会"
+  ],
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "productKey": "name:失敗の本質 日本軍の組織論的研究"
+ },
+ {
+  "itemCode": "rackscape-06-05",
+  "globalItemNo": 105,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "アメリカ海兵隊",
+  "author": "野中郁次郎",
+  "maker": "",
+  "tags": [
+   "社会"
+  ],
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "productKey": "name:アメリカ海兵隊"
+ },
+ {
+  "itemCode": "rackscape-06-06",
+  "globalItemNo": 106,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "論理的思考とは何か",
+  "author": "渡邉雅子",
+  "maker": "",
+  "tags": [
+   "実用"
+  ],
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "productKey": "name:論理的思考とは何か"
+ },
+ {
+  "itemCode": "rackscape-06-07",
+  "globalItemNo": 107,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "教養主義の没落",
+  "author": "竹内洋",
+  "maker": "",
+  "tags": [
+   "社会"
+  ],
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "productKey": "name:教養主義の没落"
+ },
+ {
+  "itemCode": "rackscape-06-08",
+  "globalItemNo": 108,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "世界はデザインでできている",
+  "author": "秋山具義",
+  "maker": "",
+  "tags": [
+   "実用"
+  ],
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "productKey": "name:世界はデザインでできている"
+ },
+ {
+  "itemCode": "rackscape-06-09",
+  "globalItemNo": 109,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "地域の課題を解決する クリエイティブディレクション術",
+  "author": "田中淳一",
+  "maker": "",
+  "tags": [
+   "ビジネス"
+  ],
+  "isbn": "9784883355297",
+  "url": "https://www.amazon.co.jp/dp/4883355292?tag=rackscape-22",
+  "rakutenUrl": "",
+  "productKey": "isbn:9784883355297"
+ },
+ {
+  "itemCode": "rackscape-06-10",
+  "globalItemNo": 110,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "いまこそ、本物のサステナビリティ経営の話をしよう",
+  "author": "山口周×磯貝友紀",
+  "maker": "",
+  "tags": [
+   "ビジネス"
+  ],
+  "isbn": "9784065403884",
+  "url": "https://www.amazon.co.jp/dp/406540388X?tag=rackscape-22",
+  "rakutenUrl": "",
+  "productKey": "isbn:9784065403884"
+ },
+ {
+  "itemCode": "rackscape-06-11",
+  "globalItemNo": 111,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "集団浅慮 「優秀だった男たち」はなぜ道を誤るのか？",
+  "author": "古賀史健",
+  "maker": "",
+  "tags": [
+   "ビジネス"
+  ],
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "productKey": "name:集団浅慮 「優秀だった男たち」はなぜ道を誤るのか？"
+ },
+ {
+  "itemCode": "rackscape-06-12",
+  "globalItemNo": 112,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "実況ってなんだ!?",
+  "author": "清野茂樹",
+  "maker": "",
+  "tags": [
+   "テキスト"
+  ],
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "productKey": "name:実況ってなんだ!?"
+ },
+ {
+  "itemCode": "rackscape-06-13",
+  "globalItemNo": 113,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "〈きゅんメロ〉の法則 日本人が好きすぎる、あのコード進行に乗せて",
+  "author": "スージー鈴木",
+  "maker": "",
+  "tags": [
+   "音楽"
+  ],
+  "isbn": "9784845639984",
+  "url": "https://www.amazon.co.jp/dp/484563998X?tag=rackscape-22",
+  "rakutenUrl": "",
+  "productKey": "isbn:9784845639984"
+ },
+ {
+  "itemCode": "rackscape-06-14",
+  "globalItemNo": 114,
+  "shelfCode": "rackscape-06",
+  "globalNo": 6,
+  "name": "イントロの法則80's 沢田研二から大滝詠一まで",
+  "author": "スージー鈴木",
+  "maker": "",
+  "tags": [
+   "音楽"
+  ],
+  "isbn": "",
+  "url": "",
+  "rakutenUrl": "",
+  "productKey": "name:イントロの法則80's 沢田研二から大滝詠一まで"
  }
 ];
 // [/share:auto]
