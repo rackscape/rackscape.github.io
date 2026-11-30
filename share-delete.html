@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>削除・修正申請フォーム | rackscape share</title>
+<style>
+:root{
+  --bg:#101216;
+  --panel:#181b21;
+  --panel2:#1f232b;
+  --text:#e8eaee;
+  --sub:#9aa3b2;
+  --line:#262b34;
+  --accent:#d8ff3d;
+  --warn:#ffb84d;
+  --bad:#ff6b6b;
+  --ok:#d8ff3d;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  font-size:14px;
+  line-height:1.65;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header{
+  border-bottom:1px solid var(--line);
+  background:var(--bg);
+  padding:16px;
+}
+.head-inner{max-width:920px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo-link{display:inline-flex;align-items:center;text-decoration:none}
+.site-logo{height:28px;width:auto;display:block}
+.site-nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.site-nav a{color:var(--sub);font-size:13px;font-weight:500}
+.site-nav a.active,.site-nav a:hover{color:var(--accent)}
+.brand{font-size:18px;font-weight:800;letter-spacing:.04em;color:var(--text)}
+.brand span{color:var(--accent)}
+main{max-width:920px;margin:0 auto;padding:20px 16px 64px}
+footer{border-top:1px solid var(--line);padding:20px 16px 40px;color:var(--sub);font-size:12px}
+.foot-inner{max-width:920px;margin:0 auto}
+.page-head{margin:6px 0 18px}
+.banner-share{height:40pt;width:auto;display:block;margin-bottom:8px}
+.lead{font-size:15px;margin:6px 0 4px;color:var(--text)}
+.sub{color:var(--sub);font-size:12px}
+.small{font-size:12px}
+.mono{font-family:monospace}
+section{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:18px;
+  margin:18px 0;
+}
+h2{
+  font-size:16px;
+  margin:0 0 12px;
+  padding-left:10px;
+  border-left:4px solid var(--accent);
+}
+.col{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+label.field{display:block;font-size:13px}
+.req{color:var(--warn);font-size:11px;font-weight:700;margin-left:4px}
+input[type="text"],input[type="url"],select,textarea{
+  width:100%;
+  margin-top:4px;
+  background:#101216;
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:9px 11px;
+  font-size:13px;
+  font-family:inherit;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:110px;resize:vertical}
+.consent-box{
+  background:#12151a;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:10px 12px;
+}
+.consent-item{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:13px}
+.consent-item input{margin-top:3px;accent-color:var(--accent)}
+button{
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:9px 16px;
+  cursor:pointer;
+  font-size:13px;
+  transition:.15s;
+}
+button:hover:not(:disabled){border-color:var(--accent)}
+button.primary{
+  background:var(--accent);
+  color:#101216;
+  font-weight:700;
+  border-color:var(--accent);
+}
+button:disabled{opacity:.4;cursor:not-allowed}
+.msg-toast{
+  display:none;
+  margin-top:10px;
+  padding:9px 12px;
+  border-radius:8px;
+  background:rgba(255,184,77,.14);
+  border:1px solid var(--warn);
+  color:var(--warn);
+  font-size:12px;
+}
+.msg-toast.ok{background:rgba(216,255,61,.12);border-color:var(--ok);color:var(--ok)}
+.msg-toast.err{background:rgba(255,107,107,.14);border-color:var(--bad);color:var(--bad)}
+.msg-toast.info{background:rgba(130,170,255,.12);border-color:#7aa2ff;color:#bcd2ff}
+.req-done{
+  display:none;
+  margin-top:14px;
+  padding:16px;
+  border-radius:10px;
+  background:rgba(216,255,61,.08);
+  border:1px solid var(--accent);
+}
+.req-done h3{margin:0 0 8px;color:var(--accent);font-size:15px}
+.back-link{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:13px;
+  color:var(--text);
+  text-decoration:none;
+  border:1px solid var(--line);
+  background:var(--panel2);
+  padding:7px 14px;
+  border-radius:8px;
+}
+.back-link:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.api-bar{
+  display:none;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+  padding:8px 10px;
+  margin-bottom:12px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#12151a;
+}
+.api-bar input[type="url"]{flex:1;min-width:220px;margin-top:0;font-family:monospace;font-size:12px}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <a href="index.html" class="logo-link">
+      <img class="site-logo" src="assets/logo-header.png" alt="rackscape" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://rackscape.github.io/assets/logo-header.png';}else{this.style.display='none';this.nextElementSibling.style.display='inline-block';}">
+      <span class="brand" style="display:none"><span>rackscape</span></span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">top</a>
+      <a href="share.html" class="active">rackscape share</a>
+      <a href="studio.html">rackscape studio</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-head">
+    <img class="banner-share" src="assets/banner-share.png" alt="rackscape share" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://rackscape.github.io/assets/banner-share.png';}else{this.style.display='none';this.nextElementSibling.style.display='block';}">
+    <div class="brand" style="display:none;font-size:24px;margin-bottom:6px"><span>rackscape</span> share</div>
+    <p class="lead">「rackscape share」への投稿データの削除・修正申請フォームです。</p>
+    <p class="sub">
+      公開前・公開後を問わず、掲載の取り下げ（削除）、写真の差し替え、記載内容の修正はこちらから申請できます。
+    </p>
+    <p class="sub">
+      <a href="share.html">← rackscape share へ戻る</a> ／
+      <a href="sharedrackscape.html">すべての棚を見る</a> ／
+      <a href="share-submit.html">投稿フォームへ</a>
+    </p>
+  </div>
+
+  <section>
+    <h2>申請内容の入力</h2>
+
+    <div class="api-bar" id="apiBar">
+      <label class="small" for="fApiBase" style="white-space:nowrap">開発用 API接続先:</label>
+      <input type="url" id="fApiBase" placeholder="https://rackscape-share-api-838597062075.asia-northeast1.run.app">
+      <button type="button" id="btnApiProd">本番</button>
+      <button type="button" id="btnApiLocal">ローカル (127.0.0.1:8778)</button>
+    </div>
+
+    <form id="delForm" class="col" novalidate>
+      <label class="field">
+        申請の種類<span class="req">必須</span>
+        <select id="fRequestType">
+          <option value="delete">掲載の削除（取り下げ）を希望する</option>
+          <option value="edit">写真・リスト・コメントの修正を希望する</option>
+        </select>
+      </label>
+
+      <label class="field">
+        対象の棚（受付ID・公開URL・棚コード・棚タイトルのいずれか）<span class="req">必須</span>
+        <input type="text" id="fTargetRef" maxlength="300" placeholder="例: sub-20261130-015438-26b141 または https://rackscape.github.io/sharedrackscape.html#rackscape-06" required>
+        <span class="sub">※ 送信完了時の「受付ID」、または公開済みページの URL（#○○-01 部分）をご記入ください。</span>
+      </label>
+
+      <label class="field">
+        投稿時の投稿者名<span class="req">必須</span>
+        <input type="text" id="fOwnerName" maxlength="120" placeholder="例: rackscape（投稿フォームに入力した表示名）" required>
+      </label>
+
+      <label class="field">
+        申請内容・詳細<span id="detailsReqMark" class="small muted">（任意／削除理由や具体的なご希望があればご記入ください）</span>
+        <textarea id="fDetails" maxlength="2000" placeholder="修正希望の場合は、修正箇所と修正後の内容をご記入ください。削除希望の場合は空欄のままでも申請できます。"></textarea>
+      </label>
+
+      <label class="field">
+        完了連絡の返信先（任意）
+        <input type="text" id="fReplyContact" maxlength="200" placeholder="例: @your_x_account（X）や Instagram ID など。連絡不要なら空欄のままで構いません">
+      </label>
+
+      <div class="hp-field" aria-hidden="true">
+        <label>Website <input type="text" id="fWebsite" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <div class="consent-box">
+        <label class="consent-item">
+          <input type="checkbox" id="cConfirmOwner">
+          <span><b>【必須】</b> 私は対象の棚の投稿者本人（または正当な権利を有する関係者）であり、上記の削除または修正を申請します。</span>
+        </label>
+      </div>
+
+      <div class="row">
+        <button type="submit" id="btnSubmit" class="primary" disabled>削除・修正を申請する</button>
+      </div>
+      <div id="delToast" class="msg-toast"></div>
+    </form>
+
+    <div id="reqDone" class="req-done">
+      <h3>申請を受け付けました</h3>
+      <p style="margin:0 0 8px">
+        削除・修正申請を受領しました。運営側で内容と対象の棚を確認のうえ、速やかに対応いたします。
+      </p>
+      <div class="small" style="margin-bottom:10px">
+        申請ID: <b class="mono" id="doneReqId">-</b> ／
+        受付日時 (UTC): <span class="mono" id="doneReqAt">-</span>
+      </div>
+      <div class="row">
+        <a href="./sharedrackscape.html" class="back-link">すべての棚を見る</a>
+        <a href="./share.html" class="back-link">rackscape share へ戻る</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>その他のご連絡方法</h2>
+    <p class="sub" style="margin:0;line-height:1.7">
+      写真の再送ややり取りが必要な場合は、受付ID または 申請ID を添えて公式 SNS の DM（<a href="https://x.com/rackscape_jp" target="_blank" rel="noopener">X: @rackscape_jp</a> ／ <a href="https://www.instagram.com/rackscape.studio/" target="_blank" rel="noopener">Instagram: @rackscape.studio</a>）からもご連絡いただけます。
+    </p>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">© rackscape</div>
+</footer>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const PROD_API_BASE = "https://rackscape-share-api-838597062075.asia-northeast1.run.app";
+const LOCAL_API_BASE = "http://127.0.0.1:8778";
+const API_STORAGE_KEY = "rackscape_dev_api_base";
+
+let submitted = false;
+
+function getApiBase(){
+  const raw = ($("#fApiBase").value || "").trim().replace(/\/+$/, "");
+  return /^https?:\/\//i.test(raw) ? raw : "";
+}
+
+function showMsg(msg, level = "warn"){
+  const el = $("#delToast");
+  el.className = "msg-toast";
+  if(!msg){ el.style.display = "none"; return; }
+  if(level === "ok" || level === "err" || level === "info") el.classList.add(level);
+  el.textContent = msg;
+  el.style.display = "block";
+}
+
+function updateDetailsHint(){
+  const isEdit = $("#fRequestType").value === "edit";
+  $("#detailsReqMark").textContent = isEdit
+    ? "（必須／修正したい項目や箇所をご記入ください）"
+    : "（任意／削除理由や補足があればご記入ください）";
+  $("#detailsReqMark").className = isEdit ? "req" : "small muted";
+}
+
+function validateForm(){
+  if(submitted){
+    $("#btnSubmit").disabled = true;
+    return false;
+  }
+  const type = $("#fRequestType").value;
+  const targetRef = $("#fTargetRef").value.trim();
+  const ownerName = $("#fOwnerName").value.trim();
+  const details = $("#fDetails").value.trim();
+  const confirmed = $("#cConfirmOwner").checked;
+  const ok = !!targetRef && !!ownerName && confirmed && (type !== "edit" || !!details);
+  $("#btnSubmit").disabled = !ok;
+  return ok;
+}
+
+["fRequestType", "fTargetRef", "fOwnerName", "fDetails", "cConfirmOwner"].forEach(id => {
+  $("#" + id).addEventListener("input", () => { updateDetailsHint(); validateForm(); });
+  $("#" + id).addEventListener("change", () => { updateDetailsHint(); validateForm(); });
+});
+
+$("#delForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if(!validateForm()) return;
+  const apiBase = getApiBase();
+  if(!apiBase){
+    showMsg("送信先APIのURLが不正です。", "err");
+    return;
+  }
+
+  const btn = $("#btnSubmit");
+  const orig = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "送信中...";
+  showMsg("削除・修正申請を送信しています...", "info");
+
+  try{
+    const payload = {
+      requestType: $("#fRequestType").value,
+      targetRef: $("#fTargetRef").value.trim(),
+      ownerName: $("#fOwnerName").value.trim(),
+      details: $("#fDetails").value.trim(),
+      replyContact: $("#fReplyContact").value.trim(),
+      confirmOwner: $("#cConfirmOwner").checked,
+      website: $("#fWebsite").value.trim(),
+    };
+    const res = await fetch(`${apiBase}/api/deletion-request`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const rawText = await res.text();
+    let data = null;
+    try{ data = rawText ? JSON.parse(rawText) : null; }catch(_){}
+    if(!res.ok){
+      throw new Error(data?.detail || rawText || `HTTP ${res.status}`);
+    }
+
+    submitted = true;
+    btn.disabled = true;
+    btn.textContent = "送信完了済み";
+    showMsg("");
+    $("#doneReqId").textContent = data?.requestId || "-";
+    $("#doneReqAt").textContent = data?.createdAt || "-";
+    $("#reqDone").style.display = "block";
+    $("#reqDone").scrollIntoView({ behavior: "smooth" });
+  }catch(err){
+    const rawMsg = err?.message || String(err);
+    const isNet = err instanceof TypeError || /failed to fetch|networkerror/i.test(rawMsg);
+    showMsg(
+      isNet
+        ? "送信サーバーへ接続できませんでした。通信環境をご確認のうえ、再度お試しください。"
+        : `申請エラー: ${rawMsg}`,
+      "err"
+    );
+    btn.disabled = !validateForm();
+    btn.textContent = orig;
+  }
+});
+
+(function init(){
+  const params = new URLSearchParams(location.search);
+  const apiOverride = (params.get("api") || "").trim();
+  const devMode = params.get("dev") === "1" || !!apiOverride;
+  let initialApi = PROD_API_BASE;
+  if(apiOverride && /^https?:\/\//i.test(apiOverride)){
+    initialApi = apiOverride.replace(/\/+$/, "");
+  }else if(devMode){
+    const saved = localStorage.getItem(API_STORAGE_KEY);
+    if(saved && /^https?:\/\//i.test(saved)) initialApi = saved;
+  }
+  $("#fApiBase").value = initialApi;
+  if(devMode) $("#apiBar").style.display = "flex";
+  $("#btnApiProd").addEventListener("click", () => {
+    $("#fApiBase").value = PROD_API_BASE;
+    localStorage.setItem(API_STORAGE_KEY, PROD_API_BASE);
+  });
+  $("#btnApiLocal").addEventListener("click", () => {
+    $("#fApiBase").value = LOCAL_API_BASE;
+    localStorage.setItem(API_STORAGE_KEY, LOCAL_API_BASE);
+  });
+
+  const preId = (params.get("id") || params.get("code") || "").trim();
+  if(preId) $("#fTargetRef").value = preId;
+
+  updateDetailsHint();
+  validateForm();
+})();
+</script>
+</body>
+</html>

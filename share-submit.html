@@ -298,6 +298,48 @@ details.backup-box summary{
   user-select:none;
 }
 textarea.out{min-height:110px;font-family:monospace;font-size:11px;margin-top:8px}
+.guide-box{
+  background:#141820;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px 14px;
+  margin-top:12px;
+}
+.guide-title{font-size:13px;font-weight:700;color:var(--accent);margin:0 0 8px}
+.guide-steps{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+@media(max-width:760px){.guide-steps{grid-template-columns:1fr}}
+.guide-step{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:9px 11px;
+  font-size:12px;
+  line-height:1.55;
+}
+.guide-step strong{display:block;color:var(--text);margin-bottom:2px}
+.notice-warn{
+  background:rgba(255,184,77,.08);
+  border:1px solid rgba(255,184,77,.45);
+  border-radius:8px;
+  padding:10px 12px;
+  font-size:12px;
+  line-height:1.6;
+  color:var(--text);
+}
+.notice-warn strong{color:var(--warn)}
+.notes-list{
+  margin:8px 0 0;
+  padding-left:18px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  font-size:13px;
+  color:var(--text);
+}
 </style>
 </head>
 <body>
@@ -320,10 +362,29 @@ textarea.out{min-height:110px;font-family:monospace;font-size:11px;margin-top:8p
     <img class="banner-share" src="assets/banner-share.png" alt="rackscape share" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://rackscape.github.io/assets/banner-share.png';}else{this.style.display='none';this.nextElementSibling.style.display='block';}">
     <div class="brand" style="display:none;font-size:24px;margin-bottom:6px"><span>rackscape</span> share</div>
     <p class="lead">いろんな人の棚と中身を紹介するページ「rackscape share」の投稿フォームです。</p>
+    <p class="sub" style="color:var(--warn)">※ 投稿いただいた棚は、運営側で内容確認とリンク整備を行ってから順次サイトへ公開します（送信直後に即時反映されるものではありません）。</p>
     <p class="sub">
       <a href="share.html">← rackscape share へ戻る</a> ／
-      <a href="sharedrackscape.html">すべての棚を見る（shared rackscape）→</a>
+      <a href="sharedrackscape.html">すべての棚を見る（shared rackscape）→</a> ／
+      <a href="#notes">ご注意・投稿後の削除について ↓</a>
     </p>
+    <div class="guide-box">
+      <div class="guide-title">はじめての方へ（アカウント登録不要・3ステップ）</div>
+      <div class="guide-steps">
+        <div class="guide-step">
+          <strong>1. 基本情報と写真を用意する</strong>
+          個人情報・映り込みは事前にぼかし／トリミング処理をした写真を選んでください（位置情報 EXIF はこの画面で自動削除されます）。
+        </div>
+        <div class="guide-step">
+          <strong>2. AI読み取りを確認・修正する</strong>
+          写真から背表紙や機材の候補を自動で読み取ります。誤字を直したり、載せたくない項目を「掲載×」で除外したりできます。
+        </div>
+        <div class="guide-step">
+          <strong>3. 同意して送信 → 確認後に公開</strong>
+          必須の同意チェックを入れて送信します。運営側でリンク整備などを行ったうえで、順次サイトへ公開します。
+        </div>
+      </div>
+    </div>
   </div>
   <!-- STEP 1: 基本情報と写真処理 -->
   <section id="step1">
@@ -335,6 +396,7 @@ textarea.out{min-height:110px;font-family:monospace;font-size:11px;margin-top:8p
         </label>
         <label>投稿者ID（半角英数字・任意）
           <input type="text" id="fOwnerId" placeholder="例: rackscape">
+          <span class="sub">※ 空欄のままで問題ありません。入力すると公開ページのURL末尾（#ID-01）に使われます。</span>
         </label>
         <label>棚の種別
           <select id="fKind">
@@ -368,6 +430,11 @@ textarea.out{min-height:110px;font-family:monospace;font-size:11px;margin-top:8p
       </div>
 
       <div class="col">
+        <div class="notice-warn">
+          <strong>写真アップロード前のお願い（個人情報・映り込み）</strong><br>
+          顔・郵便物や伝票の宛名・名札・付箋メモ・窓や鏡への反射など、個人情報や公開したくないものが写っている場合は、<strong>事前にトリミングやぼかし処理をした写真</strong>をアップロードしてください。<br>
+          ※ 位置情報（EXIF）はこの画面で自動削除されますが、画像内の写り込みのマスク処理は自動では行われません。
+        </div>
         <div class="drop" id="photoDrop">
           <b>棚写真をここにドラッグ＆ドロップ</b><br>
           <span class="small">またはクリックして画像を選択（スマホ撮影写真も可）</span>
@@ -397,7 +464,8 @@ textarea.out{min-height:110px;font-family:monospace;font-size:11px;margin-top:8p
   <section id="step2">
     <h2>STEP 2. AIによる候補読み取りと確認・修正</h2>
     <p class="sub">
-      AIは写真から読み取れたものだけを候補として出します。読み取れなかった本や誤読があっても問題ありません。写真とリストを見比べながら、気になった箇所だけ修正・追加してください。
+      AIは写真から読み取れたものだけを候補として出します。読み取れなかった本や誤読があっても問題ありません。写真とリストを見比べながら、気になった箇所だけ修正・追加してください。<br>
+      ※「状態」列に「要確認」が残っていると送信できません。確認後に「確定」等へ変更するか、リストに載せたくない項目は「掲載×」を選んで除外してください。
     </p>
     <div class="api-bar" id="apiBar">
       <label class="small" for="fApiBase" style="white-space:nowrap">開発用 API接続先:</label>
@@ -496,7 +564,8 @@ textarea.out{min-height:110px;font-family:monospace;font-size:11px;margin-top:8p
 
     <div class="status-banner" id="checkStatus"></div>
 
-    <div class="row" style="margin-top:14px">
+    <p class="sub" style="margin:10px 0 0">※ 送信後、運営側での確認・購入/参考リンク整備を経て順次公開されます（送信直後にサイトへ即時反映されません）。</p>
+    <div class="row" style="margin-top:10px">
       <button type="button" id="btnSubmit" class="primary" disabled>投稿を確定して送信する</button>
     </div>
     <div id="submitToast" class="msg-toast"></div>
@@ -504,12 +573,19 @@ textarea.out{min-height:110px;font-family:monospace;font-size:11px;margin-top:8p
     <div id="submitDone" class="submit-done">
       <h3>✓ 投稿を受け付けました！</h3>
       <p style="margin:0 0 8px">
-        ご投稿ありがとうございます。切り抜き済み写真とアイテムリストをサーバーで受領しました。運営側での確認・リンク整備ののち、サイトに公開されます。
+        ご投稿ありがとうございます。切り抜き済み写真とアイテムリストをサーバーで受領しました。<br>
+        なお、投稿直後にサイトへ即時反映されるものではありません。運営側での内容確認とリンク整備ののち順次公開されますので、公開までしばらくお待ちください。
       </p>
       <div class="small" style="margin-bottom:10px">
         受付ID: <b class="mono" id="doneSubId">-</b> ／
         受付日時 (UTC): <span class="mono" id="doneSubAt">-</span> ／
-        登録アイテム数: <b id="doneItemCnt">0</b> 件
+        登録アイテム数: <b id="doneItemCnt">0</b> 件<br>
+        ※ 投稿の取り下げや内容修正をご希望の場合は、上記の受付ID（または公開後のページURL）を控えたうえで
+        <a id="doneDeleteLink" href="./share-delete.html">削除・修正申請フォーム</a>
+        または
+        <a href="https://x.com/rackscape_jp" target="_blank" rel="noopener">X（@rackscape_jp）</a>／
+        <a href="https://www.instagram.com/rackscape.studio/" target="_blank" rel="noopener">Instagram（@rackscape.studio）</a>
+        までご連絡ください。
       </div>
       <div class="row">
         <a href="./sharedrackscape.html" class="back-link">すべての棚の一覧を見る</a>
@@ -529,6 +605,30 @@ textarea.out{min-height:110px;font-family:monospace;font-size:11px;margin-top:8p
         <div id="copyInfo" class="small" style="margin-top:6px"></div>
       </div>
     </details>
+  </section>
+
+  <!-- ご注意・投稿後の修正／削除について -->
+  <section id="notes">
+    <h2>ご注意・投稿後の修正／削除について</h2>
+    <ul class="notes-list">
+      <li>
+        <b>個人情報の事前処理について：</b>顔・郵便物や伝票の宛名・名札・手書きメモ・窓や鏡への映り込みなど、個人情報や見せたくないものが写り込んでいないか確認し、必要な場合は事前にぼかしやトリミング処理をした写真をアップロードしてください。位置情報（EXIF）は送信前にブラウザ側で自動削除されますが、画像内の写り込みの加工は自動で行われません。
+      </li>
+      <li>
+        <b>公開タイミングと掲載判断について：</b>送信直後にサイトへ即時反映されるものではありません。運営側で内容確認とリンク整備を行ってから順次公開します。なお、権利侵害や個人情報の映り込みが確認された場合など、運営判断で掲載を見送る場合があります。
+      </li>
+      <li>
+        <b>アフィリエイトリンクについて：</b>掲載リストには運営のアフィリエイトリンク（Amazon・楽天等）が付与され、紹介料は運営に入ります（投稿者への分配はありません）。購入リンクは運営側で付与しており、投稿者本人の推薦とは限りません。
+      </li>
+      <li>
+        <b>投稿後の修正・削除（取り下げ）について：</b>公開前・公開後を問わず、写真の差し替え・記載内容の修正・掲載の削除をご希望の場合は、<b>受付ID</b>（送信完了画面に表示されます）または<b>公開ページのURL</b>を添えて、<a href="./share-delete.html">削除・修正申請フォーム</a> または公式SNSの DM からご申請ください。確認のうえ速やかに対応いたします。
+        <div class="small" style="margin-top:6px">
+          フォーム：<a href="./share-delete.html">削除・修正申請フォーム（share-delete.html）</a> ／
+          X（旧Twitter）DM：<a href="https://x.com/rackscape_jp" target="_blank" rel="noopener">@rackscape_jp</a> ／
+          Instagram DM：<a href="https://www.instagram.com/rackscape.studio/" target="_blank" rel="noopener">@rackscape.studio</a>
+        </div>
+      </li>
+    </ul>
   </section>
 </main>
 
@@ -1327,6 +1427,10 @@ $("#btnSubmit").addEventListener("click", async () => {
     $("#doneSubId").textContent = data?.submissionId || "-";
     $("#doneSubAt").textContent = data?.submittedAt || "-";
     $("#doneItemCnt").textContent = String(data?.itemCount ?? payload.items.length);
+    const deleteLink = $("#doneDeleteLink");
+    if(deleteLink && data?.submissionId){
+      deleteLink.href = `./share-delete.html?id=${encodeURIComponent(data.submissionId)}`;
+    }
     $("#submitDone").style.display = "block";
     $("#submitDone").scrollIntoView({ behavior:"smooth" });
   }catch(err){
