@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>棚を投稿する | rackscape share</title>
+<style>
+:root{
+  --bg:#101216;
+  --panel:#181b21;
+  --panel2:#1f232b;
+  --text:#e8eaee;
+  --sub:#9aa3b2;
+  --line:#262b34;
+  --accent:#d8ff3d;
+  --accent-dim:rgba(216,255,61,0.14);
+  --warn:#ffb84d;
+  --bad:#ff6b6b;
+  --ok:#d8ff3d;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  font-size:14px;
+  line-height:1.65;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header{
+  border-bottom:1px solid var(--line);
+  background:var(--bg);
+  padding:16px;
+}
+.head-inner{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo-link{display:inline-flex;align-items:center;text-decoration:none}
+.logo-link:hover{text-decoration:none}
+.site-logo{height:28px;width:auto;display:block}
+.site-nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.site-nav a{color:var(--sub);font-size:13px;font-weight:500}
+.site-nav a.active,.site-nav a:hover{color:var(--accent)}
+.brand{font-size:18px;font-weight:800;letter-spacing:.04em;color:var(--text)}
+.brand span{color:var(--accent)}
+.page-head{margin:6px 0 18px}
+.banner-share{height:40pt;width:auto;display:block;margin-bottom:8px}
+.lead{font-size:15px;margin:6px 0 4px;color:var(--text)}
+.back-link{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:13px;
+  color:var(--text);
+  text-decoration:none;
+  border:1px solid var(--line);
+  background:var(--panel2);
+  padding:7px 14px;
+  border-radius:8px;
+  transition:.15s;
+}
+.back-link:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 64px}
+footer{border-top:1px solid var(--line);padding:20px 16px 40px;color:var(--sub);font-size:12px}
+.foot-inner{max-width:1240px;margin:0 auto}
+section{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:18px;
+  margin:18px 0;
+}
+h2{
+  font-size:16px;
+  margin:0 0 12px;
+  padding-left:10px;
+  border-left:4px solid var(--accent);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+h3{font-size:14px;margin:14px 0 6px;color:var(--text)}
+.sub{color:var(--sub);font-size:12px}
+.small{font-size:12px}
+.mono{font-family:monospace}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.step2-grid{display:grid;grid-template-columns:minmax(320px,0.9fr) minmax(0,1.35fr);gap:16px;align-items:start}
+@media(max-width:860px){.step2-grid{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+label{font-size:13px}
+input[type="text"],input[type="url"],select,textarea{
+  width:100%;
+  background:#101216;
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:8px 10px;
+  font-size:13px;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:76px;resize:vertical}
+button{
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:8px 14px;
+  cursor:pointer;
+  font-size:13px;
+  transition:.15s;
+}
+button:hover:not(:disabled){border-color:var(--accent)}
+button.primary{
+  background:var(--accent);
+  color:#101216;
+  font-weight:700;
+  border-color:var(--accent);
+  box-shadow:0 0 14px rgba(216,255,61,.2);
+}
+button:disabled{opacity:.4;cursor:not-allowed}
+.drop{
+  border:2px dashed var(--line);
+  border-radius:10px;
+  padding:22px 14px;
+  text-align:center;
+  color:var(--sub);
+  cursor:pointer;
+  background:#12151a;
+}
+.drop.over,.drop:hover{border-color:var(--accent);color:var(--text)}
+#cropWrap{position:relative;max-width:100%;margin-top:10px;user-select:none;touch-action:none}
+#cropWrap img{width:100%;display:block;border-radius:8px}
+#cropFrame{position:absolute;border:2px solid var(--accent);box-shadow:0 0 0 9999px rgba(0,0,0,.55);cursor:move}
+.handle{position:absolute;width:16px;height:16px;background:var(--accent);border-radius:3px;transform:translate(-50%,-50%);cursor:nwse-resize}
+#cropWrap.idle #cropFrame{border:1px solid rgba(216,255,61,.5);box-shadow:0 0 0 9999px rgba(0,0,0,.3);cursor:default}
+#cropWrap.idle .handle{display:none}
+
+/* bbox & table */
+#bbWrap{position:relative;max-width:100%;margin-top:8px;user-select:none;touch-action:none}
+#bbWrap img{width:100%;display:block;border-radius:8px}
+.bb-box{
+  position:absolute;
+  border:2px solid #ffb84d;
+  background:rgba(255,184,77,.12);
+  box-sizing:border-box;
+  cursor:pointer;
+  z-index:3;
+}
+.bb-box .bb-num{
+  background:#ffb84d;
+  color:#111;
+  font-size:11px;
+  font-weight:800;
+  padding:0 5px;
+  vertical-align:top;
+}
+.bb-box.ok{border-color:var(--accent);background:rgba(216,255,61,.08)}
+.bb-box.ok .bb-num{background:var(--accent);color:#101216}
+.bb-box.excluded{border:1px dashed rgba(154,163,178,.6);background:rgba(154,163,178,.05);opacity:.45}
+.bb-box.excluded .bb-num{background:#4a5260;color:#d6dae2}
+.bb-box.hl,.bb-box.sel{border-color:#ff5252;background:rgba(255,82,82,.2);z-index:4}
+.bb-box.hl .bb-num,.bb-box.sel .bb-num{background:#ff5252;color:#fff}
+#bbWrap.drawing{cursor:crosshair}
+#bbWrap.drawing #bbBoxes{pointer-events:none}
+
+.table-wrap{
+  overflow:auto;
+  max-height:560px;
+  border:1px solid var(--line);
+  border-radius:8px;
+}
+#itemTable{border-collapse:collapse;table-layout:fixed;width:max-content;min-width:100%;font-size:12px}
+#itemTable th,#itemTable td{border:1px solid var(--line);padding:6px;vertical-align:top}
+#itemTable th{
+  background:var(--panel2);
+  text-align:left;
+  white-space:nowrap;
+  position:sticky;
+  top:0;
+  z-index:2;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  user-select:none;
+}
+.col-resizer{
+  position:absolute;
+  top:0;
+  right:-3px;
+  width:7px;
+  height:100%;
+  cursor:col-resize;
+  z-index:3;
+  touch-action:none;
+}
+.col-resizer:hover,.col-resizer.active{
+  background:rgba(216,255,61,.55);
+}
+tr.bb-hl td,tr.sel-row td{background:rgba(216,255,61,.08)}
+tr.excluded td{background:rgba(255,255,255,.02);opacity:.42}
+tr.excluded input.cell{text-decoration:line-through;color:var(--sub)}
+tr.excluded select.cell[data-k="tag"]{color:var(--sub)}
+input.cell,select.cell{
+  width:100%;
+  min-width:0;
+  border:none;
+  background:transparent;
+  color:var(--text);
+  padding:2px 4px;
+  font-size:12px;
+}
+input.cell:focus,select.cell:focus{background:#101216;border-radius:4px}
+.pass{color:var(--ok);font-weight:700}
+.warn{color:var(--warn);font-weight:700}
+.bad{color:var(--bad);font-weight:700}
+.consent-box{
+  background:#12151a;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:10px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.consent-item{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.consent-item input{margin-top:3px;accent-color:var(--accent)}
+.status-banner{
+  padding:10px 12px;
+  border-radius:8px;
+  background:#12151a;
+  border:1px solid var(--line);
+  margin-top:10px;
+}
+.msg-toast{
+  display:none;
+  margin-top:10px;
+  padding:8px 12px;
+  border-radius:8px;
+  background:rgba(255,184,77,.14);
+  border:1px solid var(--warn);
+  color:var(--warn);
+  font-size:12px;
+}
+.msg-toast.ok{
+  background:rgba(216,255,61,.12);
+  border-color:var(--ok);
+  color:var(--ok);
+}
+.msg-toast.err{
+  background:rgba(255,107,107,.14);
+  border-color:var(--bad);
+  color:var(--bad);
+}
+.msg-toast.info{
+  background:rgba(130,170,255,.12);
+  border-color:#7aa2ff;
+  color:#bcd2ff;
+}
+.api-bar{
+  display:none;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+  padding:8px 10px;
+  margin-bottom:10px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#12151a;
+}
+.api-bar input[type="url"]{
+  flex:1;
+  min-width:220px;
+  font-family:monospace;
+  font-size:12px;
+  padding:6px 8px;
+}
+.submit-done{
+  display:none;
+  margin-top:14px;
+  padding:16px;
+  border-radius:10px;
+  background:rgba(216,255,61,.08);
+  border:1px solid var(--accent);
+}
+.submit-done h3{margin:0 0 8px;color:var(--accent)}
+details.backup-box{
+  margin-top:16px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:10px 12px;
+  background:#12151a;
+}
+details.backup-box summary{
+  cursor:pointer;
+  color:var(--sub);
+  font-size:12px;
+  user-select:none;
+}
+textarea.out{min-height:110px;font-family:monospace;font-size:11px;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <a href="index.html" class="logo-link">
+      <img class="site-logo" src="assets/logo-header.png" alt="rackscape" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://rackscape.github.io/assets/logo-header.png';}else{this.style.display='none';this.nextElementSibling.style.display='inline-block';}">
+      <span class="brand" style="display:none"><span>rackscape</span></span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">top</a>
+      <a href="share.html" class="active">rackscape share</a>
+      <a href="studio.html">rackscape studio</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-head">
+    <img class="banner-share" src="assets/banner-share.png" alt="rackscape share" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://rackscape.github.io/assets/banner-share.png';}else{this.style.display='none';this.nextElementSibling.style.display='block';}">
+    <div class="brand" style="display:none;font-size:24px;margin-bottom:6px"><span>rackscape</span> share</div>
+    <p class="lead">いろんな人の棚と中身を紹介するページ「rackscape share」の投稿フォームです。</p>
+    <p class="sub">
+      <a href="share.html">← rackscape share へ戻る</a> ／
+      <a href="sharedrackscape.html">すべての棚を見る（shared rackscape）→</a>
+    </p>
+  </div>
+  <!-- STEP 1: 基本情報と写真処理 -->
+  <section id="step1">
+    <h2>STEP 1. 棚の基本情報と写真</h2>
+    <div class="grid2">
+      <div class="col">
+        <label>投稿者名（サイトに表示される名前）
+          <input type="text" id="fOwnerName" placeholder="例: rackscape">
+        </label>
+        <label>投稿者ID（半角英数字・任意）
+          <input type="text" id="fOwnerId" placeholder="例: rackscape">
+        </label>
+        <label>棚の種別
+          <select id="fKind">
+            <option value="book">本棚</option>
+            <option value="gear">機材棚</option>
+          </select>
+        </label>
+        <label>棚タイトル
+          <input type="text" id="fTitle" placeholder="例: 深夜作業と音楽の本棚">
+        </label>
+        <label>ひとことストーリー（任意・棚ページに掲載されます）
+          <textarea id="fStory" placeholder="この棚のテーマや思い出、並びのこだわりなど"></textarea>
+        </label>
+        <h3>SNSリンク（任意）</h3>
+        <div class="row">
+          <div style="flex:1;min-width:180px">
+            <label class="small">X（旧Twitter）URL
+              <input type="url" id="fSnsX" placeholder="https://x.com/...">
+            </label>
+          </div>
+          <div style="flex:1;min-width:180px">
+            <label class="small">Instagram URL
+              <input type="url" id="fSnsIg" placeholder="https://www.instagram.com/...">
+            </label>
+          </div>
+        </div>
+        <label class="consent-item small">
+          <input type="checkbox" id="cSnsLinks">
+          <span>棚ページにこのSNSリンクを公開表示する</span>
+        </label>
+      </div>
+
+      <div class="col">
+        <div class="drop" id="photoDrop">
+          <b>棚写真をここにドラッグ＆ドロップ</b><br>
+          <span class="small">またはクリックして画像を選択（スマホ撮影写真も可）</span>
+          <input type="file" id="filePhoto" accept="image/*" hidden>
+        </div>
+        <div id="photoInfo" class="small"></div>
+        <div id="cropWrap" style="display:none">
+          <img id="cropImg" alt="棚写真">
+          <div id="cropFrame"></div>
+        </div>
+        <div class="row" id="cropBtns" style="display:none">
+          <button type="button" id="btnCropReset">枠を全体に戻す</button>
+          <button type="button" id="btnCropSet">この範囲で確定</button>
+          <button type="button" id="btnProcess" class="primary">この写真で切り抜き確定（EXIF自動除去）</button>
+        </div>
+        <div id="cropInfo" class="small"></div>
+        <div id="processedInfo" class="small"></div>
+        <p class="sub">
+          ※ アップロード前にブラウザ側で切り抜き・リサイズ（長辺1600px）・位置情報（EXIF）の自動削除を行います。<br>
+          ※ 枠をクリックすると四隅のハンドルで範囲調整でき、枠外クリックで確定します。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: AI候補の確認・修正 -->
+  <section id="step2">
+    <h2>STEP 2. AIによる候補読み取りと確認・修正</h2>
+    <p class="sub">
+      AIは写真から読み取れたものだけを候補として出します。読み取れなかった本や誤読があっても問題ありません。写真とリストを見比べながら、気になった箇所だけ修正・追加してください。
+    </p>
+    <div class="api-bar" id="apiBar">
+      <label class="small" for="fApiBase" style="white-space:nowrap">開発用 API接続先:</label>
+      <input type="url" id="fApiBase" placeholder="https://rackscape-share-api-838597062075.asia-northeast1.run.app">
+      <button type="button" id="btnApiProd">本番 (Cloud Run)</button>
+      <button type="button" id="btnApiLocal">ローカル (127.0.0.1:8080)</button>
+      <button type="button" id="btnApiHealth">接続テスト</button>
+      <span id="apiHealthInfo" class="small"></span>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <button type="button" id="btnAiSim" class="primary">AIで棚のアイテムを読み取る</button>
+      <button type="button" id="btnAddItem">＋ アイテムを手動で追加</button>
+      <label class="small"><input type="checkbox" id="chkOnlyWarn"> 「要確認」だけ絞り込み表示</label>
+    </div>
+    <div id="step2Toast" class="msg-toast"></div>
+
+    <div class="step2-grid">
+      <div>
+        <div class="row" style="margin-bottom:6px">
+          <span class="small">選択中の行: <b id="bbSelLabel">なし</b></span>
+          <button type="button" id="btnBbDrawNew">＋ 枠を描いて追加</button>
+          <button type="button" id="btnBbDraw">選択行の枠を描き直す</button>
+          <button type="button" id="btnBbClear">枠を消す</button>
+        </div>
+        <div id="bbWrap" style="display:none">
+          <img id="bbImg" alt="確認用写真">
+          <div id="bbBoxes"></div>
+        </div>
+        <div id="bbEmpty" class="sub" style="padding:20px;border:1px dashed var(--line);border-radius:8px;text-align:center">
+          STEP 1 で写真を読み込むと、ここに枠連動プレビューが表示されます
+        </div>
+        <div id="bbInfo" class="small" style="margin-top:6px"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="itemTable">
+          <colgroup>
+            <col style="width:36px">
+            <col style="width:220px">
+            <col style="width:140px">
+            <col style="width:105px">
+            <col style="width:95px">
+            <col style="width:160px">
+            <col style="width:40px">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>タイトル / 機材名<span class="col-resizer" data-col="1" title="ドラッグで列幅を変更（ダブルクリックでリセット）"></span></th>
+              <th>著者 / メーカー<span class="col-resizer" data-col="2" title="ドラッグで列幅を変更（ダブルクリックでリセット）"></span></th>
+              <th>分類<span class="col-resizer" data-col="3" title="ドラッグで列幅を変更（ダブルクリックでリセット）"></span></th>
+              <th>状態<span class="col-resizer" data-col="4" title="ドラッグで列幅を変更（ダブルクリックでリセット）"></span></th>
+              <th>メモ<span class="col-resizer" data-col="5" title="ドラッグで列幅を変更（ダブルクリックでリセット）"></span></th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="itemStats" class="small" style="margin-top:8px"></div>
+    <div style="margin-top:10px">
+      <label class="small">読み取れなかったもの・束（AIが自動で逃がしたメモ／自由追記可）
+        <textarea id="fUnknown" placeholder="例: 上段右側の雑誌の束、左端の見切れている本など"></textarea>
+      </label>
+    </div>
+  </section>
+
+  <!-- STEP 3: 同意チェックと送信 -->
+  <section id="step3">
+    <h2>STEP 3. 同意チェックと送信</h2>
+    <div class="consent-box">
+      <label class="consent-item">
+        <input type="checkbox" id="cOwn">
+        <span><b>【必須】</b> この棚は自分自身の棚であり、写真を投稿する権利を有しています。</span>
+      </label>
+      <label class="consent-item">
+        <input type="checkbox" id="cPublish">
+        <span><b>【必須】</b> rackscape share サイト上への写真およびアイテムリストの公開掲載に同意します。</span>
+      </label>
+      <label class="consent-item">
+        <input type="checkbox" id="cAffiliate">
+        <span><b>【必須】</b> 掲載リストに運営のアフィリエイトリンク（Amazon / 楽天等）が付与され、紹介料が運営に入ること（投稿者への分配がないこと）に同意します。（なお、掲載リンクは運営側で付与しており、投稿者本人の推薦とは限りません）</span>
+      </label>
+      <label class="consent-item">
+        <input type="checkbox" id="cPrivacy">
+        <span><b>【必須】</b> 写真に顔・郵便物や伝票の宛名・窓や鏡の反射など、個人情報や映り込みがないことを確認しました。</span>
+      </label>
+      <hr style="border:none;border-top:1px solid var(--line);width:100%;margin:2px 0">
+      <label class="consent-item">
+        <input type="checkbox" id="cSns">
+        <span><b>【任意】</b> 公式SNS（X / Instagram / Pinterest）での新規棚公開のお知らせ投稿を許可します。</span>
+      </label>
+    </div>
+
+    <div class="status-banner" id="checkStatus"></div>
+
+    <div class="row" style="margin-top:14px">
+      <button type="button" id="btnSubmit" class="primary" disabled>投稿を確定して送信する</button>
+    </div>
+    <div id="submitToast" class="msg-toast"></div>
+
+    <div id="submitDone" class="submit-done">
+      <h3>✓ 投稿を受け付けました！</h3>
+      <p style="margin:0 0 8px">
+        ご投稿ありがとうございます。切り抜き済み写真とアイテムリストをサーバーで受領しました。運営側での確認・リンク整備ののち、サイトに公開されます。
+      </p>
+      <div class="small" style="margin-bottom:10px">
+        受付ID: <b class="mono" id="doneSubId">-</b> ／
+        受付日時 (UTC): <span class="mono" id="doneSubAt">-</span> ／
+        登録アイテム数: <b id="doneItemCnt">0</b> 件
+      </div>
+      <div class="row">
+        <a href="./sharedrackscape.html" class="back-link">すべての棚の一覧を見る</a>
+        <a href="./share.html" class="back-link">rackscape share へ戻る</a>
+      </div>
+    </div>
+
+    <details class="backup-box" id="backupJsonDetails">
+      <summary>控えとして確定JSONを確認・保存する（通常は操作不要です）</summary>
+      <div class="row" style="margin-top:10px">
+        <button type="button" id="btnPreviewJson" disabled>確定JSONを表示</button>
+        <button type="button" id="btnCopyJson" disabled>確定JSONをコピー</button>
+        <button type="button" id="btnDownloadJson" disabled>確定JSONをダウンロード</button>
+      </div>
+      <div id="resultArea" style="display:none;margin-top:8px">
+        <textarea id="outJson" class="out" readonly></textarea>
+        <div id="copyInfo" class="small" style="margin-top:6px"></div>
+      </div>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">© rackscape</div>
+</footer>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const TAGS_BOOK = ["小説","マンガ","エッセイ","雑誌","ビジネス","社会","テキスト","実用","資料","音楽","スポーツ","CD","DVD","Blu-ray","グッズ"];
+const TAGS_GEAR = ["シンセ","サンプラー","ガジェット","DTM機材","エフェクター","ヘッドフォン","イヤホン","スピーカー","DJ","アンプ","グッズ"];
+const STATUSES = ["確定","題名確定","確定寄り","要確認","掲載×"];
+
+const PROD_API_BASE = "https://rackscape-share-api-838597062075.asia-northeast1.run.app";
+const LOCAL_API_BASE = "http://127.0.0.1:8080";
+const API_STORAGE_KEY = "rackscape_dev_api_base";
+
+const state = {
+  items: [],
+  photo: { img:null, w:0, h:0, name:"", crop:{x:0,y:0,w:1,h:1}, processedBlob:null, processedUrl:"" },
+  selRow: -1,
+  drawing: false,
+  drawMode: null,
+  drawStart: null,
+  drawTemp: null,
+  submitted: false
+};
+
+function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function showToast(selector, msg, level = "warn"){
+  const el = $(selector);
+  el.classList.remove("ok", "err", "info");
+  if(!msg){ el.style.display = "none"; return; }
+  if(level === "ok" || level === "err" || level === "info") el.classList.add(level);
+  el.textContent = msg;
+  el.style.display = "block";
+}
+function showStep2Msg(msg, level = "warn"){ showToast("#step2Toast", msg, level); }
+function showSubmitMsg(msg, level = "warn"){ showToast("#submitToast", msg, level); }
+
+/* ===== API 接続先制御（通常非表示・?dev=1 時のみ切替可） ===== */
+let isDevMode = false;
+(function initApiMode(){
+  try{
+    const params = new URLSearchParams(window.location.search);
+    const devParam = params.get("dev");
+    const apiParam = params.get("api");
+    isDevMode = devParam === "1" || !!(apiParam && apiParam.trim());
+    if(isDevMode){
+      $("#apiBar").style.display = "flex";
+      let initial = PROD_API_BASE;
+      if(apiParam && apiParam.trim()){
+        initial = apiParam.trim();
+      } else {
+        const saved = window.localStorage ? window.localStorage.getItem(API_STORAGE_KEY) : "";
+        if(saved && saved.trim()) initial = saved.trim();
+      }
+      $("#fApiBase").value = initial;
+    } else {
+      $("#fApiBase").value = PROD_API_BASE;
+    }
+  }catch(_){
+    $("#fApiBase").value = PROD_API_BASE;
+  }
+})();
+
+function saveDevApiBase(){
+  if(!isDevMode) return;
+  try{
+    if(window.localStorage) window.localStorage.setItem(API_STORAGE_KEY, $("#fApiBase").value.trim());
+  }catch(_){}
+}
+$("#fApiBase").addEventListener("input", saveDevApiBase);
+$("#fApiBase").addEventListener("change", saveDevApiBase);
+$("#btnApiProd").addEventListener("click", () => {
+  $("#fApiBase").value = PROD_API_BASE;
+  saveDevApiBase();
+  $("#apiHealthInfo").textContent = "";
+});
+$("#btnApiLocal").addEventListener("click", () => {
+  $("#fApiBase").value = LOCAL_API_BASE;
+  saveDevApiBase();
+  $("#apiHealthInfo").textContent = "";
+});
+
+function getApiBase(){
+  if(!isDevMode) return PROD_API_BASE;
+  const raw = ($("#fApiBase").value || "").trim().replace(/\/+$/, "");
+  if(!/^https?:\/\//i.test(raw)) return "";
+  return raw;
+}
+
+/* ===== STEP 1: 写真読み込み＆トリミング＆EXIF除去 ===== */
+const cropWrap = $("#cropWrap"), cropImg = $("#cropImg"), cropFrame = $("#cropFrame");
+
+function setPhotoFile(f){
+  if(!f) return;
+  const url = URL.createObjectURL(f);
+  const img = new Image();
+  img.onload = () => {
+    state.photo.img = img;
+    state.photo.w = img.naturalWidth;
+    state.photo.h = img.naturalHeight;
+    state.photo.name = f.name;
+    state.photo.crop = {x:0,y:0,w:1,h:1};
+    state.photo.processedBlob = null;
+    state.photo.processedUrl = "";
+    state.submitted = false;
+    $("#btnSubmit").textContent = "投稿を確定して送信する";
+    $("#submitDone").style.display = "none";
+    showSubmitMsg("");
+    cropImg.src = url;
+    cropWrap.style.display = "block";
+    cropWrap.classList.add("idle");
+    $("#cropBtns").style.display = "flex";
+    $("#photoInfo").textContent = `選択画像: ${f.name}（${img.naturalWidth}×${img.naturalHeight}px）`;
+    $("#processedInfo").innerHTML = `<span class="warn">※ まだ切り抜き確定前です。「この写真で切り抜き確定」を押してください。</span>`;
+    showStep2Msg("");
+    layoutCrop();
+    updateCropInfo();
+    syncBbImage(url);
+    validateAll();
+  };
+  img.src = url;
+}
+
+$("#photoDrop").addEventListener("click", () => $("#filePhoto").click());
+$("#filePhoto").addEventListener("change", e => setPhotoFile(e.target.files[0]));
+$("#photoDrop").addEventListener("dragover", e => { e.preventDefault(); $("#photoDrop").classList.add("over"); });
+$("#photoDrop").addEventListener("dragleave", () => $("#photoDrop").classList.remove("over"));
+$("#photoDrop").addEventListener("drop", e => {
+  e.preventDefault();
+  $("#photoDrop").classList.remove("over");
+  setPhotoFile(e.dataTransfer.files[0]);
+});
+
+function layoutCrop(){
+  if(!state.photo.img) return;
+  const r = cropImg.getBoundingClientRect(), c = state.photo.crop;
+  cropFrame.style.left = (c.x * r.width) + "px";
+  cropFrame.style.top = (c.y * r.height) + "px";
+  cropFrame.style.width = (c.w * r.width) + "px";
+  cropFrame.style.height = (c.h * r.height) + "px";
+  cropFrame.querySelectorAll(".handle").forEach(h => h.remove());
+  [["nw",0,0],["ne",1,0],["sw",0,1],["se",1,1]].forEach(([pos,fx,fy]) => {
+    const h = document.createElement("div");
+    h.className = "handle";
+    h.dataset.pos = pos;
+    h.style.left = (fx * 100) + "%";
+    h.style.top = (fy * 100) + "%";
+    cropFrame.appendChild(h);
+  });
+}
+window.addEventListener("resize", layoutCrop);
+
+let dragCtx = null;
+cropFrame.addEventListener("pointerdown", e => {
+  if(cropWrap.classList.contains("idle")){
+    cropWrap.classList.remove("idle");
+    updateCropInfo();
+    e.preventDefault();
+    return;
+  }
+  const r = cropImg.getBoundingClientRect();
+  dragCtx = { mode: e.target.dataset.pos || "move", sx: e.clientX, sy: e.clientY, crop: {...state.photo.crop}, rw: r.width, rh: r.height };
+  try{ cropFrame.setPointerCapture(e.pointerId); }catch(_){}
+  e.preventDefault();
+});
+cropFrame.addEventListener("pointermove", e => {
+  if(!dragCtx) return;
+  const dx = (e.clientX - dragCtx.sx) / dragCtx.rw;
+  const dy = (e.clientY - dragCtx.sy) / dragCtx.rh;
+  let c = {...dragCtx.crop};
+  if(dragCtx.mode === "move"){
+    c.x = Math.min(Math.max(0, c.x + dx), 1 - c.w);
+    c.y = Math.min(Math.max(0, c.y + dy), 1 - c.h);
+  } else {
+    if(dragCtx.mode.includes("e")) c.w = Math.min(1 - c.x, Math.max(0.08, c.w + dx));
+    if(dragCtx.mode.includes("s")) c.h = Math.min(1 - c.y, Math.max(0.08, c.h + dy));
+    if(dragCtx.mode.includes("w")){ const nx = Math.max(0, Math.min(c.x + c.w - 0.08, c.x + dx)); c.w = c.x + c.w - nx; c.x = nx; }
+    if(dragCtx.mode.includes("n")){ const ny = Math.max(0, Math.min(c.y + c.h - 0.08, c.y + dy)); c.h = c.y + c.h - ny; c.y = ny; }
+  }
+  state.photo.crop = c;
+  layoutCrop();
+  updateCropInfo();
+});
+window.addEventListener("pointerup", () => { dragCtx = null; });
+document.addEventListener("pointerdown", e => {
+  if(!state.photo.img || cropWrap.classList.contains("idle")) return;
+  if(!cropFrame.contains(e.target) && e.target !== $("#btnCropSet")){
+    cropWrap.classList.add("idle");
+    updateCropInfo();
+  }
+});
+$("#btnCropReset").addEventListener("click", () => {
+  state.photo.crop = {x:0,y:0,w:1,h:1};
+  cropWrap.classList.add("idle");
+  layoutCrop();
+  updateCropInfo();
+});
+$("#btnCropSet").addEventListener("click", () => {
+  cropWrap.classList.add("idle");
+  updateCropInfo();
+});
+
+function updateCropInfo(){
+  if(!state.photo.img) return;
+  const c = state.photo.crop;
+  const pw = Math.round(c.w * state.photo.w), ph = Math.round(c.h * state.photo.h);
+  $("#cropInfo").textContent = `選択範囲: ${pw}×${ph}px（${cropWrap.classList.contains("idle") ? "範囲セット済み" : "調整中：ドラッグで移動・四隅で拡大縮小"}）`;
+}
+
+$("#btnProcess").addEventListener("click", async () => {
+  if(!state.photo.img) return;
+  cropWrap.classList.add("idle");
+  const c = state.photo.crop;
+  const sw = Math.round(c.w * state.photo.w), sh = Math.round(c.h * state.photo.h);
+  const scale = Math.min(1, 1600 / Math.max(sw, sh));
+  const ow = Math.round(sw * scale), oh = Math.round(sh * scale);
+  const cv = document.createElement("canvas");
+  cv.width = ow; cv.height = oh;
+  cv.getContext("2d").drawImage(state.photo.img, c.x * state.photo.w, c.y * state.photo.h, sw, sh, 0, 0, ow, oh);
+  const blob = await new Promise(res => cv.toBlob(res, "image/jpeg", 0.88));
+  const url = URL.createObjectURL(blob);
+  state.photo.processedBlob = blob;
+  state.photo.processedUrl = url;
+  $("#processedInfo").innerHTML = `<span class="pass">✓ 写真処理完了: ${ow}×${oh}px / ${(blob.size/1024).toFixed(0)}KB（EXIF除去済み）</span>`;
+  syncBbImage(url);
+  validateAll();
+});
+
+function syncBbImage(url){
+  $("#bbImg").src = url;
+  $("#bbWrap").style.display = "block";
+  $("#bbEmpty").style.display = "none";
+  renderBoxes();
+}
+
+/* ===== STEP 2: API連携・AI候補読み取り＆テーブル編集 ===== */
+function normalizeApiItem(it){
+  let bbox = null;
+  if(it && it.bbox && Number(it.bbox.w) > 0 && Number(it.bbox.h) > 0){
+    bbox = {
+      x: +Number(it.bbox.x).toFixed(4),
+      y: +Number(it.bbox.y).toFixed(4),
+      w: +Number(it.bbox.w).toFixed(4),
+      h: +Number(it.bbox.h).toFixed(4)
+    };
+  } else if(it && Array.isArray(it.box_2d) && it.box_2d.length === 4){
+    const [ymin, xmin, ymax, xmax] = it.box_2d.map(Number);
+    if(ymax > ymin && xmax > xmin){
+      bbox = {
+        x: +(xmin / 1000).toFixed(4),
+        y: +(ymin / 1000).toFixed(4),
+        w: +((xmax - xmin) / 1000).toFixed(4),
+        h: +((ymax - ymin) / 1000).toFixed(4)
+      };
+    }
+  }
+  const tag = Array.isArray(it?.tags) && it.tags.length
+    ? String(it.tags[0] || "").trim()
+    : String(it?.tag || "").trim();
+  const rawStatus = String(it?.status || "").trim();
+  return {
+    name: String(it?.name || "").trim(),
+    visible_author_or_maker: String(it?.visible_author_or_maker || "").trim(),
+    tag,
+    status: STATUSES.includes(rawStatus) ? rawStatus : "要確認",
+    note: String(it?.note || "").trim(),
+    bbox
+  };
+}
+
+$("#btnApiHealth").addEventListener("click", async () => {
+  const apiBase = getApiBase();
+  const info = $("#apiHealthInfo");
+  if(!apiBase){
+    info.innerHTML = `<span class="warn">http:// または https:// から始まるURLを入力してください</span>`;
+    return;
+  }
+  const btn = $("#btnApiHealth");
+  btn.disabled = true;
+  info.textContent = "接続確認中...";
+  try{
+    const res = await fetch(`${apiBase}/health`);
+    const data = await res.json();
+    if(!res.ok) throw new Error(data?.detail || `HTTP ${res.status}`);
+    const authOk = data.authConfigured ?? data.apiKeyConfigured;
+    const label = data.provider
+      ? `${data.provider} / ${data.model || "不明"} / 保存先: ${data.submissionStorage || "不明"}`
+      : (data.model || "不明");
+    if(authOk){
+      info.innerHTML = `<span class="pass">✓ 接続OK（${esc(label)}）</span>`;
+    } else {
+      info.innerHTML = `<span class="warn">△ サーバー接続OK / 認証設定が未完了です</span>`;
+    }
+  }catch(err){
+    info.innerHTML = `<span class="bad">✗ 接続失敗（サーバー起動とURLを確認）</span>`;
+  }finally{
+    btn.disabled = false;
+  }
+});
+
+$("#btnAiSim").addEventListener("click", async () => {
+  if(!state.photo.img){
+    showStep2Msg("先に STEP 1 で棚写真を読み込んでください。");
+    return;
+  }
+  if(!state.photo.processedBlob){
+    showStep2Msg("先に STEP 1 で「この写真で切り抜き確定（EXIF自動除去）」を押してください。");
+    return;
+  }
+  const apiBase = getApiBase();
+  if(!apiBase){
+    showStep2Msg("API接続先URLを正しく入力してください。");
+    return;
+  }
+
+  const btn = $("#btnAiSim");
+  const origLabel = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "AIで解析中...";
+  showStep2Msg("AIで棚画像を解析しています（10〜30秒ほどかかる場合があります）...", "info");
+
+  try{
+    const fd = new FormData();
+    fd.append("image", state.photo.processedBlob, "shelf.jpg");
+    fd.append("kind", $("#fKind").value);
+
+    const res = await fetch(`${apiBase}/api/analyze-shelf`, {
+      method: "POST",
+      body: fd
+    });
+
+    const rawText = await res.text();
+    let data = null;
+    try{
+      data = rawText ? JSON.parse(rawText) : null;
+    }catch(_){
+      data = null;
+    }
+
+    if(!res.ok){
+      const detail = data?.detail || rawText || `HTTP ${res.status}`;
+      throw new Error(detail);
+    }
+
+    state.items = Array.isArray(data?.items) ? data.items.map(normalizeApiItem) : [];
+    $("#fUnknown").value = Array.isArray(data?.unknown) ? data.unknown.join("\n") : "";
+    state.selRow = -1;
+    $("#bbSelLabel").textContent = "なし";
+    renderTable();
+
+    showStep2Msg(
+      `✓ ${state.items.length} 件の候補を読み取りました。写真とリストを見比べて、気になった箇所を修正・追加してください。`,
+      "ok"
+    );
+  }catch(err){
+    const rawMsg = err?.message || String(err);
+    const isNetworkErr = err instanceof TypeError || /failed to fetch|networkerror/i.test(rawMsg);
+    const msg = isNetworkErr
+      ? "サーバーへ接続できませんでした。通信環境をご確認のうえ、時間をおいて再度お試しください。"
+      : `AI解析エラー: ${rawMsg}`;
+    showStep2Msg(msg, "err");
+  }finally{
+    btn.disabled = false;
+    btn.textContent = origLabel;
+  }
+});
+
+function appendNewItem(bbox = null){
+  const defaultTag = $("#fKind").value === "gear" ? "シンセ" : "小説";
+  state.items.push({ name:"", visible_author_or_maker:"", tag:defaultTag, status:"確定", note:"", bbox });
+  const newIdx = state.items.length - 1;
+  if($("#chkOnlyWarn").checked) $("#chkOnlyWarn").checked = false;
+  state.selRow = newIdx;
+  renderTable();
+  selectRow(newIdx);
+  const tr = document.querySelector(`#itemTable tbody tr[data-idx="${newIdx}"]`);
+  if(tr){
+    tr.scrollIntoView({ block:"nearest" });
+    const nameInput = tr.querySelector(`input[data-k="name"]`);
+    if(nameInput) nameInput.focus();
+  }
+  return newIdx;
+}
+
+$("#btnAddItem").addEventListener("click", () => {
+  showStep2Msg("");
+  appendNewItem(null);
+});
+
+$("#chkOnlyWarn").addEventListener("change", renderTable);
+$("#fKind").addEventListener("change", renderTable);
+
+function renderTable(){
+  const tb = $("#itemTable tbody");
+  const onlyWarn = $("#chkOnlyWarn").checked;
+  const tagList = $("#fKind").value === "gear" ? TAGS_GEAR : TAGS_BOOK;
+  tb.innerHTML = "";
+  state.items.forEach((it, idx) => {
+    if(onlyWarn && it.status !== "要確認") return;
+    const tr = document.createElement("tr");
+    tr.dataset.idx = idx;
+    if(state.selRow === idx) tr.classList.add("sel-row");
+    if(it.status === "掲載×") tr.classList.add("excluded");
+    const hasTag = !!it.tag;
+    const tags = !hasTag ? tagList : (tagList.includes(it.tag) ? tagList : [it.tag, ...tagList]);
+    const tagOptions = (!hasTag ? `<option value="" selected>（未選択）</option>` : "") +
+      tags.map(t=>`<option value="${esc(t)}" ${t===it.tag?"selected":""}>${esc(t)}</option>`).join("");
+    tr.innerHTML = `
+      <td>${idx + 1}</td>
+      <td><input class="cell" data-k="name" data-i="${idx}" value="${esc(it.name)}" title="${esc(it.name)}" placeholder="商品名・タイトル"></td>
+      <td><input class="cell" data-k="visible_author_or_maker" data-i="${idx}" value="${esc(it.visible_author_or_maker)}" title="${esc(it.visible_author_or_maker)}" placeholder="著者 / メーカー"></td>
+      <td><select class="cell" data-k="tag" data-i="${idx}">${tagOptions}</select></td>
+      <td><select class="cell" data-k="status" data-i="${idx}">${STATUSES.map(s=>`<option ${s===it.status?"selected":""}>${esc(s)}</option>`).join("")}</select></td>
+      <td><input class="cell" data-k="note" data-i="${idx}" value="${esc(it.note)}" title="${esc(it.note)}" placeholder="補足"></td>
+      <td><button type="button" data-del="${idx}" style="padding:3px 8px">×</button></td>
+    `;
+    tr.addEventListener("click", () => selectRow(idx));
+    tr.addEventListener("mouseenter", () => hiBox(idx, true));
+    tr.addEventListener("mouseleave", () => hiBox(idx, false));
+    tb.appendChild(tr);
+  });
+
+  tb.querySelectorAll("input.cell").forEach(el => {
+    el.addEventListener("input", () => {
+      const i = +el.dataset.i, k = el.dataset.k;
+      state.items[i][k] = el.value;
+      el.title = el.value;
+      if(state.selRow === i && k === "name"){
+        $("#bbSelLabel").textContent = `#${i+1} ${el.value || "(未入力)"}`;
+      }
+      validateAll();
+    });
+  });
+  tb.querySelectorAll("input.cell,select.cell").forEach(el => {
+    el.addEventListener("change", () => {
+      const i = +el.dataset.i, k = el.dataset.k;
+      state.items[i][k] = el.value;
+      if(el.tagName === "INPUT") el.title = el.value;
+      if(state.selRow === i && k === "name"){
+        $("#bbSelLabel").textContent = `#${i+1} ${el.value || "(未入力)"}`;
+      }
+      if(k === "status"){
+        const rowTr = el.closest("tr");
+        if(rowTr) rowTr.classList.toggle("excluded", el.value === "掲載×");
+      }
+      renderStats();
+      renderBoxes();
+      validateAll();
+    });
+  });
+  tb.querySelectorAll("[data-del]").forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const i = +btn.dataset.del;
+      state.items.splice(i, 1);
+      if(state.selRow === i) state.selRow = -1;
+      else if(state.selRow > i) state.selRow--;
+      renderTable();
+      selectRow(state.selRow);
+    });
+  });
+
+  renderStats();
+  renderBoxes();
+  validateAll();
+}
+
+/* ===== テーブル列幅リサイズ ===== */
+const COL_WIDTHS_KEY = "rackscape_col_widths";
+const DEFAULT_COL_WIDTHS = [36, 220, 140, 105, 95, 160, 40];
+let colWidths = [...DEFAULT_COL_WIDTHS];
+
+function applyColWidths(){
+  const cols = document.querySelectorAll("#itemTable colgroup col");
+  cols.forEach((col, i) => {
+    if(colWidths[i]) col.style.width = colWidths[i] + "px";
+  });
+}
+function saveColWidths(){
+  try{
+    if(window.localStorage) window.localStorage.setItem(COL_WIDTHS_KEY, JSON.stringify(colWidths));
+  }catch(_){}
+}
+(function initColWidths(){
+  try{
+    const raw = window.localStorage ? window.localStorage.getItem(COL_WIDTHS_KEY) : null;
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(Array.isArray(parsed) && parsed.length === DEFAULT_COL_WIDTHS.length){
+        colWidths = parsed.map((w, i) => {
+          if(i === 0 || i === 6) return DEFAULT_COL_WIDTHS[i];
+          const n = Number(w);
+          return Number.isFinite(n) ? Math.min(600, Math.max(60, Math.round(n))) : DEFAULT_COL_WIDTHS[i];
+        });
+      }
+    }
+  }catch(_){}
+  applyColWidths();
+})();
+
+let colResizeCtx = null;
+document.querySelectorAll("#itemTable .col-resizer").forEach(handle => {
+  handle.addEventListener("pointerdown", e => {
+    const idx = +handle.dataset.col;
+    const colEl = document.querySelectorAll("#itemTable colgroup col")[idx];
+    if(!colEl) return;
+    const th = handle.parentElement;
+    const startW = colWidths[idx] || th.getBoundingClientRect().width;
+    colResizeCtx = { idx, colEl, handle, startX: e.clientX, startW };
+    handle.classList.add("active");
+    try{ handle.setPointerCapture(e.pointerId); }catch(_){}
+    e.preventDefault();
+    e.stopPropagation();
+  });
+  handle.addEventListener("dblclick", e => {
+    const idx = +handle.dataset.col;
+    colWidths[idx] = DEFAULT_COL_WIDTHS[idx];
+    applyColWidths();
+    saveColWidths();
+    e.preventDefault();
+    e.stopPropagation();
+  });
+});
+window.addEventListener("pointermove", e => {
+  if(!colResizeCtx) return;
+  const w = Math.round(Math.min(600, Math.max(60, colResizeCtx.startW + (e.clientX - colResizeCtx.startX))));
+  colWidths[colResizeCtx.idx] = w;
+  colResizeCtx.colEl.style.width = w + "px";
+});
+function endColResize(){
+  if(!colResizeCtx) return;
+  colResizeCtx.handle.classList.remove("active");
+  colResizeCtx = null;
+  saveColWidths();
+}
+window.addEventListener("pointerup", endColResize);
+window.addEventListener("pointercancel", endColResize);
+
+function selectRow(idx){
+  state.selRow = idx;
+  const it = state.items[idx];
+  $("#bbSelLabel").textContent = it ? `#${idx+1} ${it.name || "(未入力)"}` : "なし";
+  document.querySelectorAll("#itemTable tbody tr").forEach(tr => tr.classList.toggle("sel-row", +tr.dataset.idx === idx));
+  document.querySelectorAll("#bbBoxes .bb-box").forEach(b => b.classList.toggle("sel", +b.dataset.idx === idx));
+}
+
+function hiBox(idx, on){
+  document.querySelectorAll("#bbBoxes .bb-box").forEach(b => { if(+b.dataset.idx === idx) b.classList.toggle("hl", on); });
+}
+
+function renderStats(){
+  const activeCnt = state.items.filter(i => i.status !== "掲載×").length;
+  const exclCnt = state.items.length - activeCnt;
+  const warnCnt = state.items.filter(i => i.status === "要確認").length;
+  const exclText = exclCnt > 0 ? `（うち「掲載×」${exclCnt} 件は送信時に除外）` : "";
+  $("#itemStats").innerHTML = `掲載対象アイテム: <b>${activeCnt}</b> 件${exclText}` +
+    (warnCnt > 0 ? ` / <span class="warn">要確認が ${warnCnt} 件残っています（確認して確定系または「掲載×」に変えると送信できます）</span>` : ` / <span class="pass">要確認なし</span>`);
+}
+
+/* ===== バウンディングボックス描画・連動 ===== */
+function renderBoxes(){
+  const layer = $("#bbBoxes");
+  layer.innerHTML = "";
+  let cnt = 0;
+  state.items.forEach((it, idx) => {
+    const b = it.bbox;
+    if(!b || !(b.w > 0 && b.h > 0)) return;
+    cnt++;
+    const div = document.createElement("div");
+    const boxCls = it.status === "掲載×" ? "excluded" : (it.status === "要確認" ? "" : "ok");
+    div.className = "bb-box " + boxCls + (state.selRow === idx ? " sel" : "");
+    div.dataset.idx = idx;
+    div.style.left = (b.x * 100) + "%";
+    div.style.top = (b.y * 100) + "%";
+    div.style.width = (b.w * 100) + "%";
+    div.style.height = (b.h * 100) + "%";
+    div.innerHTML = `<span class="bb-num">${idx + 1}</span>`;
+    div.addEventListener("click", () => {
+      selectRow(idx);
+      const tr = document.querySelector(`#itemTable tbody tr[data-idx="${idx}"]`);
+      if(tr) tr.scrollIntoView({ block:"nearest" });
+    });
+    layer.appendChild(div);
+  });
+  $("#bbInfo").textContent = state.photo.img ? `写真上の枠: ${cnt} / ${state.items.length} 件` : "";
+}
+
+function cancelBoxDraw(){
+  if(!state.drawing) return;
+  state.drawing = false;
+  state.drawMode = null;
+  state.drawStart = null;
+  $("#bbWrap").classList.remove("drawing");
+  if(state.drawTemp){ state.drawTemp.remove(); state.drawTemp = null; }
+  renderBoxes();
+}
+
+function startBoxDraw(mode){
+  if(!state.photo.img){
+    showStep2Msg("先に STEP 1 で写真を読み込んでください。");
+    return;
+  }
+  let actualMode = mode;
+  if(actualMode === "edit" && (state.selRow < 0 || !state.items[state.selRow])){
+    actualMode = "new";
+  }
+  showStep2Msg("");
+  state.drawing = true;
+  state.drawMode = actualMode;
+  $("#bbWrap").classList.add("drawing");
+  if(actualMode === "new"){
+    $("#bbInfo").innerHTML = `<span class="pass">写真の上をドラッグして新しいアイテムの枠を描いてください（リストにも自動追加・Escで中止）</span>`;
+  } else {
+    $("#bbInfo").innerHTML = `<span class="pass">写真の上をドラッグして #${state.selRow+1} の枠を囲ってください（Escで中止）</span>`;
+  }
+}
+
+$("#btnBbDrawNew").addEventListener("click", () => startBoxDraw("new"));
+$("#btnBbDraw").addEventListener("click", () => startBoxDraw("edit"));
+$("#btnBbClear").addEventListener("click", () => {
+  if(state.selRow < 0 || !state.items[state.selRow]) return;
+  state.items[state.selRow].bbox = null;
+  renderBoxes();
+});
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape" && state.drawing){
+    cancelBoxDraw();
+  }
+});
+
+$("#bbWrap").addEventListener("pointerdown", e => {
+  if(!state.drawing) return;
+  const r = $("#bbWrap").getBoundingClientRect();
+  const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+  const y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+  state.drawStart = {x,y};
+  const d = document.createElement("div");
+  d.className = "bb-box hl";
+  d.style.left = (x*100)+"%"; d.style.top = (y*100)+"%"; d.style.width = "0%"; d.style.height = "0%";
+  $("#bbBoxes").appendChild(d);
+  state.drawTemp = d;
+  try{ $("#bbWrap").setPointerCapture(e.pointerId); }catch(_){}
+  e.preventDefault();
+});
+$("#bbWrap").addEventListener("pointermove", e => {
+  if(!state.drawing || !state.drawStart || !state.drawTemp) return;
+  const r = $("#bbWrap").getBoundingClientRect();
+  const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+  const y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+  const sx = state.drawStart.x, sy = state.drawStart.y;
+  state.drawTemp.style.left = (Math.min(sx,x)*100)+"%";
+  state.drawTemp.style.top = (Math.min(sy,y)*100)+"%";
+  state.drawTemp.style.width = (Math.abs(x-sx)*100)+"%";
+  state.drawTemp.style.height = (Math.abs(y-sy)*100)+"%";
+});
+$("#bbWrap").addEventListener("pointerup", e => {
+  if(!state.drawing || !state.drawStart) return;
+  const r = $("#bbWrap").getBoundingClientRect();
+  const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+  const y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+  const sx = state.drawStart.x, sy = state.drawStart.y;
+  const b = { x:+Math.min(sx,x).toFixed(4), y:+Math.min(sy,y).toFixed(4), w:+Math.abs(x-sx).toFixed(4), h:+Math.abs(y-sy).toFixed(4) };
+  const mode = state.drawMode || "edit";
+  state.drawing = false; state.drawMode = null; state.drawStart = null;
+  $("#bbWrap").classList.remove("drawing");
+  if(state.drawTemp){ state.drawTemp.remove(); state.drawTemp = null; }
+  try{ $("#bbWrap").releasePointerCapture(e.pointerId); }catch(_){}
+
+  if(!(b.w > 0.01 && b.h > 0.01)){
+    renderBoxes();
+    return;
+  }
+
+  if(mode === "new"){
+    const newIdx = appendNewItem(b);
+    showStep2Msg(`#${newIdx + 1} の枠とリスト行を追加しました。タイトルを入力してください。`, "ok");
+  } else if(state.items[state.selRow]){
+    state.items[state.selRow].bbox = b;
+    renderBoxes();
+  }
+});
+$("#bbWrap").addEventListener("pointercancel", cancelBoxDraw);
+
+/* ===== STEP 3: 入力チェック＆自動送信 ===== */
+function validateAll(){
+  const activeItems = state.items.filter(i => i.status !== "掲載×");
+  const warnCnt = activeItems.filter(i => i.status === "要確認").length;
+  const emptyNameCnt = activeItems.filter(i => !String(i.name||"").trim()).length;
+  const checks = [
+    [!!$("#fOwnerName").value.trim(), "投稿者名が入力されている"],
+    [!!state.photo.processedBlob, "棚写真の切り抜き確定（EXIF除去）が完了している"],
+    [activeItems.length > 0 && emptyNameCnt === 0, "掲載対象のアイテムが1件以上あり、空欄タイトルがない"],
+    [warnCnt === 0, `「要確認」のアイテムが残っていない（現在 ${warnCnt} 件）`],
+    [$("#cOwn").checked && $("#cPublish").checked && $("#cAffiliate").checked && $("#cPrivacy").checked, "4つの必須同意チェックがすべてオンになっている"]
+  ];
+  const allOk = checks.every(c => c[0]);
+  $("#checkStatus").innerHTML = checks.map(([ok,label]) =>
+    `<div>${ok ? '<span class="pass">✓</span>' : '<span class="warn">△</span>'} ${esc(label)}</div>`
+  ).join("");
+  $("#btnSubmit").disabled = !allOk || state.submitted;
+  $("#btnPreviewJson").disabled = !allOk;
+  $("#btnCopyJson").disabled = !allOk;
+  $("#btnDownloadJson").disabled = !allOk;
+  return allOk;
+}
+
+["fOwnerName","cOwn","cPublish","cAffiliate","cPrivacy","cSns","cSnsLinks"].forEach(id => {
+  $("#"+id).addEventListener("input", validateAll);
+  $("#"+id).addEventListener("change", validateAll);
+});
+
+function buildSubmissionPayload(){
+  const kind = $("#fKind").value;
+  return {
+    shelf: {
+      ownerId: $("#fOwnerId").value.trim() || "contributor",
+      ownerName: $("#fOwnerName").value.trim(),
+      kind,
+      title: $("#fTitle").value.trim() || (kind === "book" ? "本棚" : "機材棚"),
+      story: $("#fStory").value.trim(),
+      snsConsent: $("#cSns").checked,
+      snsLinks: {
+        x: $("#fSnsX").value.trim(),
+        instagram: $("#fSnsIg").value.trim()
+      },
+      snsLinksPublic: $("#cSnsLinks").checked,
+      consents: {
+        own: $("#cOwn").checked,
+        publish: $("#cPublish").checked,
+        affiliate: $("#cAffiliate").checked,
+        privacy: $("#cPrivacy").checked
+      },
+      crop: state.photo.crop
+    },
+    items: state.items
+      .filter(it => it.status !== "掲載×")
+      .map(it => ({
+        name: it.name.trim(),
+        visible_author_or_maker: it.visible_author_or_maker.trim(),
+        tags: it.tag ? [it.tag] : [],
+        status: it.status,
+        note: it.note.trim(),
+        bbox: it.bbox || null
+      })),
+    unknown: $("#fUnknown").value.split("\n").map(s => s.trim()).filter(Boolean)
+  };
+}
+
+$("#btnSubmit").addEventListener("click", async () => {
+  if(!validateAll() || state.submitted) return;
+  const apiBase = getApiBase();
+  if(!apiBase){
+    showSubmitMsg("送信先APIのURLが不正です。", "err");
+    return;
+  }
+
+  const btn = $("#btnSubmit");
+  const origLabel = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "送信中...";
+  showSubmitMsg("切り抜き済み写真と投稿データを送信しています...", "info");
+
+  try{
+    const payload = buildSubmissionPayload();
+    const fd = new FormData();
+    fd.append("image", state.photo.processedBlob, "shelf.jpg");
+    fd.append("payload", JSON.stringify(payload));
+
+    const res = await fetch(`${apiBase}/api/submit-shelf`, {
+      method: "POST",
+      body: fd
+    });
+
+    const rawText = await res.text();
+    let data = null;
+    try{
+      data = rawText ? JSON.parse(rawText) : null;
+    }catch(_){
+      data = null;
+    }
+
+    if(!res.ok){
+      const detail = data?.detail || rawText || `HTTP ${res.status}`;
+      throw new Error(detail);
+    }
+
+    state.submitted = true;
+    btn.disabled = true;
+    btn.textContent = "送信完了済み";
+    showSubmitMsg("");
+    $("#outJson").value = JSON.stringify(payload, null, 2);
+    $("#doneSubId").textContent = data?.submissionId || "-";
+    $("#doneSubAt").textContent = data?.submittedAt || "-";
+    $("#doneItemCnt").textContent = String(data?.itemCount ?? payload.items.length);
+    $("#submitDone").style.display = "block";
+    $("#submitDone").scrollIntoView({ behavior:"smooth" });
+  }catch(err){
+    const rawMsg = err?.message || String(err);
+    const isNetworkErr = err instanceof TypeError || /failed to fetch|networkerror/i.test(rawMsg);
+    const msg = isNetworkErr
+      ? "送信サーバーへ接続できませんでした。通信環境をご確認のうえ、再度送信してください。"
+      : `送信エラー: ${rawMsg}`;
+    showSubmitMsg(msg, "err");
+    btn.disabled = !validateAll();
+    btn.textContent = origLabel;
+  }
+});
+
+$("#btnPreviewJson").addEventListener("click", () => {
+  if(!validateAll()) return;
+  const payload = buildSubmissionPayload();
+  $("#outJson").value = JSON.stringify(payload, null, 2);
+  $("#resultArea").style.display = "block";
+});
+
+$("#btnCopyJson").addEventListener("click", async () => {
+  if(!validateAll()) return;
+  const payload = buildSubmissionPayload();
+  const ta = $("#outJson");
+  ta.value = JSON.stringify(payload, null, 2);
+  $("#resultArea").style.display = "block";
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(ta.value);
+    } else {
+      ta.select();
+      document.execCommand("copy");
+    }
+    $("#copyInfo").innerHTML = `<span class="pass">✓ 確定JSONをクリップボードにコピーしました。</span>`;
+  }catch(_){
+    ta.select();
+    document.execCommand("copy");
+    $("#copyInfo").innerHTML = `<span class="pass">✓ 確定JSONをクリップボードにコピーしました。</span>`;
+  }
+});
+
+$("#btnDownloadJson").addEventListener("click", () => {
+  if(!validateAll()) return;
+  const payload = buildSubmissionPayload();
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type:"application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `rackscape-share-submission-${Date.now()}.json`;
+  a.click();
+});
+
+renderTable();
+</script>
+</body>
+</html>
