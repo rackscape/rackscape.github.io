@@ -2161,7 +2161,6 @@ const SHARE_SHELVES = [
      "社会"
     ],
     "status": "確定",
-    "confidence": "",
     "note": "",
     "isbn": "",
     "url": "",
@@ -2178,7 +2177,6 @@ const SHARE_SHELVES = [
      "w": 0.103,
      "h": 0.563
     },
-    "visible_author_or_maker": "浅田 彰",
     "itemNo": 1,
     "itemCode": "rackscape-06-01",
     "globalItemNo": 101,
@@ -2193,7 +2191,6 @@ const SHARE_SHELVES = [
      "エッセイ"
     ],
     "status": "確定",
-    "confidence": "",
     "note": "",
     "isbn": "",
     "url": "",
@@ -2210,7 +2207,6 @@ const SHARE_SHELVES = [
      "w": 0.105,
      "h": 0.574
     },
-    "visible_author_or_maker": "中村文則",
     "itemNo": 2,
     "itemCode": "rackscape-06-02",
     "globalItemNo": 102,
@@ -2225,7 +2221,6 @@ const SHARE_SHELVES = [
      "社会"
     ],
     "status": "確定",
-    "confidence": "",
     "note": "",
     "isbn": "",
     "url": "",
@@ -2242,7 +2237,6 @@ const SHARE_SHELVES = [
      "w": 0.104,
      "h": 0.563
     },
-    "visible_author_or_maker": "宮台真司 石原英樹 大塚明子",
     "itemNo": 3,
     "itemCode": "rackscape-06-03",
     "globalItemNo": 103,
@@ -2257,7 +2251,6 @@ const SHARE_SHELVES = [
      "社会"
     ],
     "status": "確定",
-    "confidence": "",
     "note": "",
     "isbn": "",
     "url": "",
@@ -2274,7 +2267,6 @@ const SHARE_SHELVES = [
      "w": 0.08,
      "h": 0.581
     },
-    "visible_author_or_maker": "戸部良一 寺本義也 鎌田伸一 杉之尾孝生 村井友秀 野中郁次郎",
     "itemNo": 4,
     "itemCode": "rackscape-06-04",
     "globalItemNo": 104,
@@ -2289,7 +2281,6 @@ const SHARE_SHELVES = [
      "社会"
     ],
     "status": "確定",
-    "confidence": "",
     "note": "",
     "isbn": "",
     "url": "",
@@ -2306,7 +2297,6 @@ const SHARE_SHELVES = [
      "w": 0.065,
      "h": 0.669
     },
-    "visible_author_or_maker": "野中郁次郎",
     "itemNo": 5,
     "itemCode": "rackscape-06-05",
     "globalItemNo": 105,
@@ -2321,7 +2311,6 @@ const SHARE_SHELVES = [
      "実用"
     ],
     "status": "確定",
-    "confidence": "",
     "note": "",
     "isbn": "",
     "url": "",
@@ -2338,7 +2327,6 @@ const SHARE_SHELVES = [
      "w": 0.049,
      "h": 0.657
     },
-    "visible_author_or_maker": "渡邉雅子",
     "itemNo": 6,
     "itemCode": "rackscape-06-06",
     "globalItemNo": 106,
@@ -2353,7 +2341,6 @@ const SHARE_SHELVES = [
      "社会"
     ],
     "status": "確定",
-    "confidence": "",
     "note": "",
     "isbn": "",
     "url": "",
@@ -2370,7 +2357,6 @@ const SHARE_SHELVES = [
      "w": 0.055,
      "h": 0.66
     },
-    "visible_author_or_maker": "竹内 洋",
     "itemNo": 7,
     "itemCode": "rackscape-06-07",
     "globalItemNo": 107,
@@ -2385,7 +2371,6 @@ const SHARE_SHELVES = [
      "実用"
     ],
     "status": "確定",
-    "confidence": "",
     "note": "",
     "isbn": "",
     "url": "",
@@ -2402,7 +2387,6 @@ const SHARE_SHELVES = [
      "w": 0.052,
      "h": 0.657
     },
-    "visible_author_or_maker": "秋山具義",
     "itemNo": 8,
     "itemCode": "rackscape-06-08",
     "globalItemNo": 108,
@@ -2417,7 +2401,6 @@ const SHARE_SHELVES = [
      "実用"
     ],
     "status": "確定",
-    "confidence": "",
     "note": "",
     "isbn": "",
     "url": "",
@@ -2434,7 +2417,6 @@ const SHARE_SHELVES = [
      "w": 0.099,
      "h": 0.739
     },
-    "visible_author_or_maker": "田中淳一",
     "itemNo": 9,
     "itemCode": "rackscape-06-09",
     "globalItemNo": 109,
@@ -2449,7 +2431,6 @@ const SHARE_SHELVES = [
      "ビジネス"
     ],
     "status": "確定",
-    "confidence": "",
     "note": "",
     "isbn": "",
     "url": "",
@@ -2466,7 +2447,6 @@ const SHARE_SHELVES = [
      "w": 0.103,
      "h": 0.759
     },
-    "visible_author_or_maker": "山口周×磯貝友紀",
     "itemNo": 10,
     "itemCode": "rackscape-06-10",
     "globalItemNo": 110,
@@ -2481,7 +2461,6 @@ const SHARE_SHELVES = [
      "ビジネス"
     ],
     "status": "確定",
-    "confidence": "",
     "note": "",
     "isbn": "",
     "url": "",
@@ -2498,7 +2477,6 @@ const SHARE_SHELVES = [
      "w": 0.113,
      "h": 0.756
     },
-    "visible_author_or_maker": "古賀史健",
     "itemNo": 11,
     "itemCode": "rackscape-06-11",
     "globalItemNo": 111,
@@ -2513,7 +2491,6 @@ const SHARE_SHELVES = [
      "実用"
     ],
     "status": "確定",
-    "confidence": "",
     "note": "",
     "isbn": "",
     "url": "",
@@ -2530,7 +2507,6 @@ const SHARE_SHELVES = [
      "w": 0.087,
      "h": 0.838
     },
-    "visible_author_or_maker": "清野茂樹",
     "itemNo": 12,
     "itemCode": "rackscape-06-12",
     "globalItemNo": 112,
@@ -2545,7 +2521,6 @@ const SHARE_SHELVES = [
      "音楽"
     ],
     "status": "確定",
-    "confidence": "",
     "note": "",
     "isbn": "",
     "url": "",
@@ -2562,7 +2537,6 @@ const SHARE_SHELVES = [
      "w": 0.114,
      "h": 0.844
     },
-    "visible_author_or_maker": "スージー鈴木",
     "itemNo": 13,
     "itemCode": "rackscape-06-13",
     "globalItemNo": 113,
@@ -2577,7 +2551,6 @@ const SHARE_SHELVES = [
      "音楽"
     ],
     "status": "確定",
-    "confidence": "",
     "note": "",
     "isbn": "",
     "url": "",
@@ -2594,7 +2567,6 @@ const SHARE_SHELVES = [
      "w": 0.095,
      "h": 0.656
     },
-    "visible_author_or_maker": "スージー鈴木",
     "itemNo": 14,
     "itemCode": "rackscape-06-14",
     "globalItemNo": 114,
