@@ -4,6 +4,7 @@
 
 // What's New（トップページと各ページ下部に表示）
 const WHATS_NEW = [
+ { date: "2026-12-03", label: "note", text: "「これだけでもいいんじゃない？-MicroJam Mini BEATS編」を公開しました。", url: "https://note.com/rich_pipit1325/n/n05f6d121464d" },
  { date: "2026-11-30", label: "note", text: "「本棚・機材棚をブラウザからそのまま送れる「rackscape share 投稿フォーム」を公開しました」を公開しました。", url: "https://note.com/rich_pipit1325/n/n9e3fba7b3295" },
  { date: "2026-11-30", label: "share", text: "ブラウザから棚を投稿できる専用フォームを公開しました。", url: "share-submit.html" },
  { date: "2026-11-28", label: "note", text: "「ガジェットシンセ、まとめてみた ― MicroJam Mini」を公開しました。", url: "https://note.com/rich_pipit1325/n/nb3bb7884ddcb" },
