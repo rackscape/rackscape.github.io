@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>モチツケ！！ v2</title>
+    <style>
+        /* リセット・ベーススタイル（外部CDN・外部フォント依存ゼロ） */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        body {
+            font-family: "DotGothic16", "MS Gothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Osaka-Mono", monospace;
+            background-color: #33474d;
+            color: #e0e0e0;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* レイアウトコンテナ */
+        .app-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            max-width: 28rem; /* max-w-md (448px) */
+            margin: 0 auto;
+            background-color: #33474d;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border-left: 4px solid #000;
+            border-right: 4px solid #000;
+        }
+
+        /* ピクセルアート風UIパーツ */
+        .pixel-border {
+            border: 4px solid #000;
+            box-shadow: 4px 4px 0px #000;
+        }
+        .pixel-btn {
+            border: 4px solid #000;
+            box-shadow: 4px 4px 0px #000;
+            transition: transform 0.1s, box-shadow 0.1s;
+            cursor: pointer;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+        .pixel-btn:active:not(:disabled) {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000;
+        }
+        .pixel-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ヘッダー */
+        header {
+            padding: 0.75rem;
+            background-color: #212f33;
+            border-bottom: 4px solid #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .version-badge {
+            background-color: #ffcc00;
+            color: #000;
+            font-size: 9px;
+            padding: 1px 6px;
+            border: 2px solid #000;
+            font-weight: bold;
+            margin-bottom: 0.25rem;
+            line-height: 1.2;
+        }
+        .header-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            height: 2rem;
+        }
+        .header-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+            letter-spacing: -0.05em;
+            line-height: 1;
+        }
+
+        /* メインエリア */
+        main {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            padding-bottom: 6rem;
+        }
+
+        /* カード・ボックス */
+        .card {
+            background-color: #4a636b;
+            padding: 1.25rem;
+        }
+        .dark-box {
+            background-color: #212f33;
+            padding: 1rem;
+        }
+        .darker-box {
+            background-color: #182225;
+            padding: 0.75rem;
+            border: 1px solid #000;
+        }
+
+        /* キャラクター選択ボタン */
+        .char-grid {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .char-btn {
+            flex: 1;
+            padding: 0.375rem;
+            border: 2px solid #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-family: inherit;
+            background-color: #212f33;
+            color: #fff;
+        }
+        .char-btn.active {
+            background-color: #ffcc00;
+            color: #000;
+        }
+        .char-label {
+            font-size: 9px;
+            margin-top: 0.25rem;
+            font-weight: bold;
+        }
+
+        /* テキストエリア */
+        textarea.pixel-textarea {
+            width: 100%;
+            height: 8rem;
+            padding: 0.75rem;
+            background-color: #212f33;
+            border: 2px solid #000;
+            color: #fff;
+            outline: none;
+            resize: none;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            font-family: inherit;
+            margin-bottom: 1rem;
+        }
+        textarea.pixel-textarea::placeholder {
+            color: #819ca5;
+        }
+        textarea.edit-textarea {
+            width: 100%;
+            height: 6rem;
+            padding: 0.5rem;
+            background-color: #182225;
+            border: 2px solid #ffcc00;
+            color: #fff;
+            outline: none;
+            resize: none;
+            font-size: 0.875rem;
+            font-family: inherit;
+        }
+
+        /* レンジスライダー */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            background: #212f33;
+            height: 8px;
+            border: 2px solid #000;
+            margin: 0.5rem 0;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #ffcc00;
+            border: 2px solid #000;
+            cursor: pointer;
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            background: #ffcc00;
+            border: 2px solid #000;
+            border-radius: 0;
+            cursor: pointer;
+        }
+
+        /* ユーティリティ */
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .text-yellow { color: #ffcc00; }
+        .text-muted { color: #819ca5; }
+        .text-white { color: #fff; }
+        .bg-yellow { background-color: #ffcc00; color: #000; }
+        .bg-orange { background-color: #e64a19; color: #fff; }
+        .bg-slate { background-color: #33474d; color: #fff; }
+        .bg-card { background-color: #4a636b; color: #fff; }
+        .bg-black { background-color: #000; color: #fff; }
+        .bg-insta { background-color: #d6249f; color: #fff; }
+        .font-bold { font-weight: bold; }
+        .text-center { text-align: center; }
+        .w-full { width: 100%; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-3 { margin-top: 0.75rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-5 { margin-top: 1.25rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .space-y-2 > * + * { margin-top: 0.5rem; }
+        .space-y-3 > * + * { margin-top: 0.75rem; }
+        .space-y-4 > * + * { margin-top: 1rem; }
+        .space-y-5 > * + * { margin-top: 1.25rem; }
+        .space-y-6 > * + * { margin-top: 1.5rem; }
+
+        /* アニメーション */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .animate-pulse {
+            animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+        .animate-bounce {
+            animation: bounce 1s infinite;
+        }
+
+        /* 見直しカード強調枠 */
+        .ready-card {
+            border-color: #ffcc00;
+        }
+        .saved-content-box {
+            color: #fff;
+            font-size: 0.875rem;
+            background-color: #33474d;
+            padding: 0.75rem;
+            border: 2px solid #000;
+            white-space: pre-wrap;
+            word-break: break-word;
+            line-height: 1.6;
+        }
+        .edit-placeholder {
+            padding: 0.5rem;
+            background-color: #182225;
+            border: 1px dashed #819ca5;
+            font-size: 10px;
+            color: #819ca5;
+            cursor: pointer;
+        }
+        .edit-placeholder:hover {
+            color: #fff;
+        }
+
+        /* キロク画面のグリッド */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            text-align: center;
+        }
+        .stat-box {
+            background-color: #212f33;
+            padding: 0.75rem 0.25rem;
+            border: 2px solid #000;
+        }
+        .stat-num {
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        /* フッターナビゲーション */
+        nav.bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 28rem;
+            background-color: #212f33;
+            border-top: 4px solid #000;
+            display: flex;
+            height: 4rem;
+            z-index: 50;
+        }
+        .nav-btn {
+            flex: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+            color: #819ca5;
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: bold;
+            cursor: pointer;
+            position: relative;
+        }
+        .nav-btn.middle {
+            border-left: 2px solid #000;
+            border-right: 2px solid #000;
+        }
+        .nav-btn.active {
+            color: #ffcc00;
+            background-color: #2a3b40;
+        }
+        .nav-badge {
+            position: absolute;
+            top: 0.5rem;
+            right: 1rem;
+            background-color: #e64a19;
+            color: #fff;
+            font-size: 9px;
+            width: 1rem;
+            height: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #000;
+            font-weight: bold;
+        }
+
+        /* モーダル */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .modal-box {
+            background-color: #33474d;
+            width: 100%;
+            max-width: 24rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .report-preview {
+            background-color: #212f33;
+            padding: 0.75rem;
+            border: 1px solid #000;
+            font-size: 10px;
+            text-align: left;
+            color: #e0e0e0;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container" id="app">
+        <!-- ヘッダー -->
+        <header>
+            <div class="version-badge">v2.0</div>
+            <div class="header-title-row">
+                <div id="header-icon-left"></div>
+                <h1 class="header-title">モチツケ！！</h1>
+                <div id="header-icon-right"></div>
+            </div>
+        </header>
+
+        <!-- メインコンテンツ（JSで動的に描画） -->
+        <main id="main-content"></main>
+
+        <!-- 食べて消した直後の「報告シェア」モーダル -->
+        <div id="eaten-modal" class="modal-overlay" style="display: none;">
+            <div class="modal-box pixel-border space-y-4">
+                <div id="modal-icon" style="display: inline-block; padding: 0.5rem; background: #212f33; border: 2px solid #000;"></div>
+                <h3 class="text-yellow font-bold" style="font-size: 1.125rem;">ゴチソウサマデシタ！</h3>
+                <p style="font-size: 0.75rem; line-height: 1.6;">
+                    怒りの言葉は跡形もなく消化されました。<br>
+                    <span class="text-muted" style="font-size: 10px;">（本文は公開されません）</span>
+                </p>
+                <div id="modal-report-text" class="report-preview"></div>
+                <button id="btn-share-eaten" class="pixel-btn bg-black w-full font-bold" style="padding: 0.75rem; font-size: 0.75rem;">
+                    Ｘ デ「タベタ ホウコク」ヲ スル
+                </button>
+                <button id="btn-close-modal" class="pixel-btn bg-card w-full" style="padding: 0.5rem; font-size: 0.75rem;">
+                    トジル
+                </button>
+            </div>
+        </div>
+
+        <!-- フッターナビゲーション -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-tab="shikomi">
+                <span>シコミ</span>
+            </button>
+            <button class="nav-btn middle" data-tab="usu">
+                <span>ウス</span>
+                <span id="usu-badge" class="nav-badge animate-bounce" style="display: none;">0</span>
+            </button>
+            <button class="nav-btn" data-tab="kiroku">
+                <span>キロク</span>
+            </button>
+        </nav>
+    </div>
+
+    <script>
+        (function() {
+            // --- 設定・定数 ---
+            const CONTACT_FORM_URL = "https://forms.gle/guqD4RLBAH1vZjiR7";
+            const OFFICIAL_X_URL = "https://x.com/mochitsukeapp";
+            const OFFICIAL_INSTA_URL = "https://www.instagram.com/mochitsuke.app/";
+
+            // localStorage キー
+            const STORAGE_KEY_MOCHIS = "mochitsuke_v2_mochis";
+            const STORAGE_KEY_STATS = "mochitsuke_v2_stats";
+
+            // 熟成レベル定義（最短をアンガーマネジメントの6秒に設定、時間順）
+            const LEVELS = [
+                { name: "ムシタテ", label: "6秒（アンガーマネジメント）", seconds: 6 },
+                { name: "オタメシ・3フン", label: "3分", seconds: 3 * 60 },
+                { name: "オタメシ・10プン", label: "10分", seconds: 10 * 60 },
+                { name: "アラヅキ", label: "6時間", seconds: 6 * 60 * 60 },
+                { name: "ハンゴロシ", label: "12時間", seconds: 12 * 60 * 60 },
+                { name: "ホンヅキ", label: "18時間", seconds: 18 * 60 * 60 },
+                { name: "ツキアガリ", label: "24時間", seconds: 24 * 60 * 60 }
+            ];
+
+            // --- アプリケーション状態 ---
+            let state = {
+                activeTab: 'shikomi',
+                inputText: '',
+                agingLevel: 0, // 初期選択は最短の「6秒」（インデックス0）
+                character: 'rabbit',
+                isPounding: false,
+                now: Date.now(),
+                mochis: [],
+                stats: { created: 0, eaten: 0, shipped: 0 },
+                editingMap: {},
+                eatenReport: null
+            };
+
+            function loadFromStorage() {
+                try {
+                    const savedMochis = localStorage.getItem(STORAGE_KEY_MOCHIS);
+                    if (savedMochis) state.mochis = JSON.parse(savedMochis);
+                } catch (e) {
+                    state.mochis = [];
+                }
+                try {
+                    const savedStats = localStorage.getItem(STORAGE_KEY_STATS);
+                    if (savedStats) state.stats = JSON.parse(savedStats);
+                } catch (e) {
+                    state.stats = { created: 0, eaten: 0, shipped: 0 };
+                }
+            }
+
+            function saveMochis() {
+                try {
+                    localStorage.setItem(STORAGE_KEY_MOCHIS, JSON.stringify(state.mochis));
+                } catch (e) {}
+            }
+
+            function saveStats() {
+                try {
+                    localStorage.setItem(STORAGE_KEY_STATS, JSON.stringify(state.stats));
+                } catch (e) {}
+            }
+
+            // --- SVGドット絵生成ヘルパー ---
+            function getSvgKagamimochi() {
+                return `<svg width="24" height="24" viewBox="0 0 32 32">
+                    <rect x="6" y="18" width="20" height="8" fill="#fff" />
+                    <rect x="9" y="10" width="14" height="8" fill="#fff" />
+                    <rect x="13" y="4" width="6" height="6" fill="#ff6600" />
+                </svg>`;
+            }
+
+            function getSvgCharacter(charId, size, isPounding) {
+                const transformPound = isPounding ? 'transform="translate(0, 2)"' : '';
+                if (charId === 'shokunin') {
+                    const kine = isPounding
+                        ? '<rect x="15" y="14" width="4" height="12" fill="#8b4513" transform="rotate(90 17 20)" />'
+                        : '<rect x="25" y="0" width="4" height="12" fill="#8b4513" />';
+                    return `<svg width="${size}" height="${size}" viewBox="0 0 32 32">
+                        <g transform="translate(2, 0)">
+                            <rect x="2" y="12" width="8" height="16" fill="#2d5a27" />
+                            <rect x="2" y="8" width="8" height="8" fill="#ffcc99" />
+                            <rect x="2" y="7" width="8" height="2" fill="#fff" />
+                            <rect x="4" y="10" width="1" height="1" fill="#000" />
+                            <rect x="8" y="10" width="1" height="1" fill="#000" />
+                        </g>
+                        <g ${transformPound}>
+                            <g transform="translate(19, 0)">
+                                <rect x="0" y="12" width="10" height="16" fill="#1a237e" />
+                                <rect x="0" y="8" width="10" height="8" fill="#ffcc99" />
+                                <rect x="0" y="7" width="10" height="2" fill="#fff" />
+                                <rect x="2" y="10" width="1" height="1" fill="#000" />
+                                <rect x="7" y="10" width="1" height="1" fill="#000" />
+                            </g>
+                            ${kine}
+                        </g>
+                    </svg>`;
+                } else if (charId === 'osumo') {
+                    const kine = isPounding
+                        ? '<rect x="15" y="14" width="4" height="12" fill="#8b4513" transform="rotate(90 17 20)" />'
+                        : '<rect x="27" y="2" width="4" height="12" fill="#8b4513" />';
+                    return `<svg width="${size}" height="${size}" viewBox="0 0 32 32">
+                        <g transform="translate(-3, 6) scale(0.8)">
+                            <rect x="6" y="10" width="16" height="14" fill="#ffcc99" />
+                            <rect x="9" y="4" width="10" height="8" fill="#ffcc99" />
+                            <rect x="10" y="2" width="8" height="3" fill="#000" />
+                            <rect x="10" y="7" width="2" height="2" fill="#000" />
+                            <rect x="16" y="7" width="2" height="2" fill="#000" />
+                            <rect x="6" y="22" width="16" height="3" fill="#333" />
+                        </g>
+                        <g ${transformPound}>
+                            <g transform="translate(15, 6) scale(0.8)">
+                                <rect x="6" y="10" width="16" height="14" fill="#ffcc99" />
+                                <rect x="9" y="4" width="10" height="8" fill="#ffcc99" />
+                                <rect x="10" y="2" width="8" height="3" fill="#000" />
+                                <rect x="10" y="7" width="2" height="2" fill="#000" />
+                                <rect x="16" y="7" width="2" height="2" fill="#000" />
+                                <rect x="6" y="22" width="16" height="3" fill="#333" />
+                            </g>
+                            ${kine}
+                        </g>
+                    </svg>`;
+                } else {
+                    const kine = isPounding
+                        ? '<rect x="17" y="16" width="4" height="12" fill="#8b4513" transform="rotate(90 19 22)" />'
+                        : '<rect x="27" y="2" width="4" height="12" fill="#8b4513" />';
+                    return `<svg width="${size}" height="${size}" viewBox="0 0 32 32">
+                        <g transform="translate(-2, 4) scale(0.8)">
+                            <rect x="6" y="6" width="3" height="8" fill="#fff" />
+                            <rect x="11" y="6" width="3" height="8" fill="#fff" />
+                            <rect x="4" y="14" width="12" height="12" fill="#fff" />
+                            <rect x="6" y="18" width="2" height="2" fill="#000" />
+                            <rect x="12" y="18" width="2" height="2" fill="#000" />
+                        </g>
+                        <g ${transformPound}>
+                            <g transform="translate(17, 4) scale(0.8)">
+                                <rect x="6" y="6" width="3" height="8" fill="#fff" />
+                                <rect x="11" y="6" width="3" height="8" fill="#fff" />
+                                <rect x="4" y="14" width="12" height="12" fill="#fff" />
+                                <rect x="6" y="18" width="2" height="2" fill="#000" />
+                                <rect x="12" y="18" width="2" height="2" fill="#000" />
+                            </g>
+                            ${kine}
+                        </g>
+                    </svg>`;
+                }
+            }
+
+            function getSvgUsu() {
+                return `<svg width="128" height="64" viewBox="0 0 32 16">
+                    <rect x="8" y="4" width="16" height="12" fill="#8b4513" />
+                    <rect x="6" y="2" width="20" height="4" fill="#a0522d" />
+                    <rect x="10" y="6" width="12" height="2" fill="#5d2e0c" />
+                </svg>`;
+            }
+
+            function escapeHtml(str) {
+                if (!str) return '';
+                return str
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
+            function getRemainingText(unlockAt) {
+                const diffMs = unlockAt - state.now;
+                if (diffMs <= 0) return "ツキアガリ！";
+                const diffSec = Math.ceil(diffMs / 1000);
+                if (diffSec < 60) return `アト ${diffSec}ビョウ`;
+                const diffMin = Math.ceil(diffSec / 60);
+                if (diffMin < 60) return `アト ${diffMin}フン`;
+                const diffHour = Math.floor(diffMin / 60);
+                const remMin = diffMin % 60;
+                return `アト ${diffHour}ジカン ${remMin}フン`;
+            }
+
+            function updateNavUI() {
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    if (btn.dataset.tab === state.activeTab) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+
+                const readyCount = state.mochis.filter(m => state.now >= m.unlockAt).length;
+                const badge = document.getElementById('usu-badge');
+                if (readyCount > 0) {
+                    badge.style.display = 'flex';
+                    badge.textContent = readyCount;
+                } else {
+                    badge.style.display = 'none';
+                }
+            }
+
+            // ① シコミ画面の描画
+            function renderShikomi(container) {
+                const level = LEVELS[state.agingLevel];
+                const guideBadge = state.agingLevel === 0 ? "★ イカリ ノ ピーク 6ビョウ" : (state.agingLevel <= 2 ? "★ ショカイ オススメ" : "ホンカク ジュクセイ");
+
+                container.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="card pixel-border">
+                            <div class="flex-between mb-3">
+                                <h2 class="font-bold" style="font-size: 1.125rem;">▶ シコミ</h2>
+                                <span style="font-size: 9px; background: #212f33; color: #ffcc00; padding: 2px 8px; border: 1px solid #000;">🔒 タンマツナイ ホゾン</span>
+                            </div>
+
+                            <p style="font-size: 10px;" class="mb-2">1. キャラ ヲ エラベ</p>
+                            <div class="char-grid">
+                                <button type="button" class="char-btn ${state.character === 'rabbit' ? 'active' : ''}" data-char="rabbit">
+                                    ${getSvgCharacter('rabbit', 32, false)}
+                                    <span class="char-label">ウサギ</span>
+                                </button>
+                                <button type="button" class="char-btn ${state.character === 'shokunin' ? 'active' : ''}" data-char="shokunin">
+                                    ${getSvgCharacter('shokunin', 32, false)}
+                                    <span class="char-label">ショクニン</span>
+                                </button>
+                                <button type="button" class="char-btn ${state.character === 'osumo' ? 'active' : ''}" data-char="osumo">
+                                    ${getSvgCharacter('osumo', 32, false)}
+                                    <span class="char-label">オスモウ</span>
+                                </button>
+                            </div>
+
+                            <p style="font-size: 10px;" class="mb-1">2. イカリ ヤ モヤモヤ ヲ カケ</p>
+                            <textarea id="shikomi-textarea" class="pixel-textarea" placeholder="カッとなって書いた文は、どこにも送信されません...">${escapeHtml(state.inputText)}</textarea>
+
+                            <div class="space-y-2" style="background: #212f33; padding: 0.75rem; border: 2px solid #000;">
+                                <div class="flex-between" style="font-size: 10px;">
+                                    <span>3. ツキグアイ（マチジカン）</span>
+                                    <span id="slider-label" class="text-yellow font-bold">${level.label}</span>
+                                </div>
+                                <input id="aging-slider" type="range" min="0" max="${LEVELS.length - 1}" step="1" value="${state.agingLevel}" />
+                                <div class="flex-between text-yellow font-bold" style="font-size: 10px;">
+                                    <span id="slider-name">${level.name}</span>
+                                    <span id="slider-guide">${guideBadge}</span>
+                                </div>
+                            </div>
+
+                            <button id="btn-commit" type="button" class="pixel-btn bg-orange w-full mt-5 font-bold" style="padding: 0.75rem; font-size: 1.125rem;" ${!state.inputText.trim() ? 'disabled' : ''}>
+                                ウスヘ トウニュウ！
+                            </button>
+                        </div>
+
+                        <div class="text-center text-muted" style="font-size: 10px; padding: 0 0.5rem; line-height: 1.6;">
+                            ※ あなたの文章はサーバーに一切送信されません。<br>スマホの中だけで安全に餅をつきます。
+                        </div>
+                    </div>
+                `;
+
+                container.querySelectorAll('.char-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        state.character = btn.dataset.char;
+                        renderMain();
+                    });
+                });
+
+                const textarea = document.getElementById('shikomi-textarea');
+                const commitBtn = document.getElementById('btn-commit');
+                textarea.addEventListener('input', (e) => {
+                    state.inputText = e.target.value;
+                    commitBtn.disabled = !state.inputText.trim();
+                });
+
+                const slider = document.getElementById('aging-slider');
+                slider.addEventListener('input', (e) => {
+                    state.agingLevel = parseInt(e.target.value, 10);
+                    const lv = LEVELS[state.agingLevel];
+                    document.getElementById('slider-label').textContent = lv.label;
+                    document.getElementById('slider-name').textContent = lv.name;
+                    document.getElementById('slider-guide').textContent = state.agingLevel === 0 ? "★ イカリ ノ ピーク 6ビョウ" : (state.agingLevel <= 2 ? "★ ショカイ オススメ" : "ホンカク ジュクセイ");
+                });
+
+                commitBtn.addEventListener('click', () => {
+                    if (!state.inputText.trim()) return;
+                    const lv = LEVELS[state.agingLevel];
+                    const currentNow = Date.now();
+                    state.now = currentNow; // 投入直後の1秒ラグを防ぐため現在時刻を即座にリフレッシュ
+                    const newMochi = {
+                        id: currentNow.toString(),
+                        content: state.inputText,
+                        createdAt: currentNow,
+                        unlockAt: currentNow + (lv.seconds * 1000),
+                        levelName: lv.name,
+                        durationLabel: state.agingLevel === 0 ? "6秒" : lv.label,
+                        charId: state.character
+                    };
+                    state.mochis.unshift(newMochi);
+                    state.stats.created += 1;
+                    state.inputText = '';
+                    saveMochis();
+                    saveStats();
+                    switchTab('usu');
+                });
+            }
+
+            // ② ウス画面の描画
+            function renderUsu(container) {
+                const activeCharId = state.mochis.length > 0 ? (state.mochis[0].charId || state.character) : state.character;
+                const shoutText = state.isPounding
+                    ? (activeCharId === 'shokunin' ? 'ソーレ！' : 'ヨイショー！')
+                    : 'ペッタン...';
+
+                let listHtml = '';
+                if (state.mochis.length === 0) {
+                    listHtml = `
+                        <div class="dark-box pixel-border text-center space-y-3" style="padding: 1.5rem;">
+                            <p style="font-size: 0.75rem;" class="text-muted">イマ ウス ハ カラッポ デス</p>
+                            <button id="btn-go-shikomi" type="button" class="pixel-btn bg-yellow font-bold" style="padding: 0.5rem 1rem; font-size: 0.75rem;">
+                                コトバ ヲ イレニイク
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    listHtml = state.mochis.map(m => {
+                        const isReady = state.now >= m.unlockAt;
+                        if (isReady) {
+                            const editState = state.editingMap[m.id] || { isEditing: false, text: m.content };
+                            const rewriteSection = editState.isEditing
+                                ? `<textarea class="edit-textarea" data-edit-id="${m.id}">${escapeHtml(editState.text)}</textarea>`
+                                : `<div class="edit-placeholder" data-start-edit="${m.id}">＋ タップシテ カキナオス（オチツイタ ブンショウ ニ スル）</div>`;
+
+                            return `
+                                <div class="dark-box pixel-border ready-card space-y-3">
+                                    <div class="space-y-3">
+                                        <div class="flex-between">
+                                            <span class="text-yellow font-bold" style="font-size: 0.75rem;">★ ツキアガリ！（${escapeHtml(m.durationLabel)} ケイカ）</span>
+                                            <span style="font-size: 9px; background: #4a636b; padding: 1px 4px; border: 1px solid #000;">${escapeHtml(m.levelName)}</span>
+                                        </div>
+
+                                        <div>
+                                            <p class="text-muted mb-1" style="font-size: 9px;">【トウジ ノ コトバ】</p>
+                                            <div class="saved-content-box">${escapeHtml(m.content)}</div>
+                                        </div>
+
+                                        <div>
+                                            <p class="text-muted mb-1" style="font-size: 9px;">【イマ ノ ジブン ナラ ドウ カク？（任意）】</p>
+                                            ${rewriteSection}
+                                        </div>
+
+                                        <div class="space-y-2 pt-1">
+                                            <button type="button" class="pixel-btn bg-yellow w-full font-bold" style="padding: 0.625rem; font-size: 0.75rem;" data-eat-id="${m.id}">
+                                                🍽 タベテ ケス（モウ ダサナイ）
+                                            </button>
+                                            <button type="button" class="pixel-btn bg-black w-full font-bold" style="padding: 0.625rem; font-size: 0.75rem;" data-ship-id="${m.id}">
+                                                📤 コノ ブンショウ ヲ Ｘ ニ シュッカ
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        } else {
+                            return `
+                                <div class="dark-box pixel-border space-y-3">
+                                    <div class="space-y-2">
+                                        <div class="flex-between">
+                                            <span class="text-muted animate-pulse" style="font-size: 0.75rem;">ジュクセイチュウ...</span>
+                                            <span class="text-yellow font-bold" style="font-size: 0.75rem;" data-rem-id="${m.id}">${getRemainingText(m.unlockAt)}</span>
+                                        </div>
+                                        <div class="darker-box text-center text-muted" style="font-size: 10px;">
+                                            [ コトバ ハ ウス ノ ナカ デ ネムッテイル... ]<br>
+                                            <span style="font-size: 9px;">※ オチツク マデ ヨミカエセマセン</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        }
+                    }).join('');
+                }
+
+                container.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="card pixel-border text-center">
+                            <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 0.5rem;">
+                                <div id="usu-char-sprite">
+                                    ${getSvgCharacter(activeCharId, 128, state.isPounding)}
+                                </div>
+                                ${getSvgUsu()}
+                            </div>
+                            <p id="usu-shout-text" class="text-yellow font-bold" style="font-size: 1.125rem; height: 1.75rem;">${shoutText}</p>
+                        </div>
+                        <div id="usu-mochi-list" class="space-y-4">
+                            ${listHtml}
+                        </div>
+                    </div>
+                `;
+
+                const goShikomiBtn = document.getElementById('btn-go-shikomi');
+                if (goShikomiBtn) {
+                    goShikomiBtn.addEventListener('click', () => switchTab('shikomi'));
+                }
+
+                container.querySelectorAll('[data-start-edit]').forEach(el => {
+                    el.addEventListener('click', () => {
+                        const id = el.dataset.startEdit;
+                        const mochi = state.mochis.find(m => m.id === id);
+                        if (mochi) {
+                            state.editingMap[id] = { isEditing: true, text: mochi.content };
+                            renderMain();
+                            const ta = container.querySelector(`[data-edit-id="${id}"]`);
+                            if (ta) ta.focus();
+                        }
+                    });
+                });
+
+                container.querySelectorAll('[data-edit-id]').forEach(ta => {
+                    ta.addEventListener('input', (e) => {
+                        const id = ta.dataset.editId;
+                        if (!state.editingMap[id]) state.editingMap[id] = { isEditing: true, text: '' };
+                        state.editingMap[id].text = e.target.value;
+                    });
+                });
+
+                container.querySelectorAll('[data-eat-id]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.dataset.eatId;
+                        const mochi = state.mochis.find(m => m.id === id);
+                        if (!mochi) return;
+
+                        state.mochis = state.mochis.filter(m => m.id !== id);
+                        delete state.editingMap[id];
+                        state.stats.eaten += 1;
+                        saveMochis();
+                        saveStats();
+
+                        state.eatenReport = `カッとなって書いた文を、${mochi.durationLabel}餅ついて、食べました（削除）。\n#もちつけ`;
+                        openEatenModal();
+                        renderMain();
+                    });
+                });
+
+                container.querySelectorAll('[data-ship-id]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.dataset.shipId;
+                        const mochi = state.mochis.find(m => m.id === id);
+                        if (!mochi) return;
+
+                        const editState = state.editingMap[id];
+                        const finalContent = (editState && editState.isEditing) ? editState.text : mochi.content;
+
+                        const text = `${finalContent}\n#もちつけ`;
+                        window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_blank');
+
+                        state.mochis = state.mochis.filter(m => m.id !== id);
+                        delete state.editingMap[id];
+                        state.stats.shipped += 1;
+                        saveMochis();
+                        saveStats();
+                        renderMain();
+                    });
+                });
+            }
+
+            // ③ キロク画面の描画
+            function renderKiroku(container) {
+                const coolRate = state.stats.created > 0
+                    ? Math.round((state.stats.eaten / state.stats.created) * 100)
+                    : 0;
+
+                const linksHtml = [];
+                if (CONTACT_FORM_URL) {
+                    linksHtml.push(`<a href="${CONTACT_FORM_URL}" target="_blank" rel="noreferrer" class="pixel-btn bg-slate w-full font-bold" style="padding: 0.5rem; font-size: 10px;">オトイアワセ フォーム</a>`);
+                }
+                if (OFFICIAL_X_URL || OFFICIAL_INSTA_URL) {
+                    const rowBtns = [];
+                    if (OFFICIAL_X_URL) rowBtns.push(`<a href="${OFFICIAL_X_URL}" target="_blank" rel="noreferrer" class="pixel-btn bg-black font-bold" style="flex: 1; padding: 0.5rem; font-size: 9px;">Ｘ (Twitter)</a>`);
+                    if (OFFICIAL_INSTA_URL) rowBtns.push(`<a href="${OFFICIAL_INSTA_URL}" target="_blank" rel="noreferrer" class="pixel-btn bg-insta font-bold" style="flex: 1; padding: 0.5rem; font-size: 9px;">Instagram</a>`);
+                    linksHtml.push(`<div style="display: flex; gap: 0.5rem;">${rowBtns.join('')}</div>`);
+                }
+
+                container.innerHTML = `
+                    <div class="space-y-6">
+                        <div class="card pixel-border space-y-4">
+                            <h2 class="font-bold" style="font-size: 1.125rem;">▶ アナタ ノ キロク</h2>
+                            <div class="stats-grid">
+                                <div class="stat-box">
+                                    <p class="text-muted mb-1" style="font-size: 9px;">ツイタ カズ</p>
+                                    <p class="stat-num text-white">${state.stats.created}</p>
+                                </div>
+                                <div class="stat-box">
+                                    <p class="text-muted mb-1" style="font-size: 9px;">タベタ(ケシタ)</p>
+                                    <p class="stat-num text-yellow">${state.stats.eaten}</p>
+                                </div>
+                                <div class="stat-box">
+                                    <p class="text-muted mb-1" style="font-size: 9px;">シュッカシタ</p>
+                                    <p class="stat-num text-white">${state.stats.shipped}</p>
+                                </div>
+                            </div>
+                            <div class="dark-box text-center" style="border: 2px solid #000;">
+                                <p style="font-size: 10px;" class="text-muted">オチツキ ドアイ（タベタ リツ）</p>
+                                <p class="text-yellow font-bold mt-1" style="font-size: 1.5rem;">${coolRate}%</p>
+                            </div>
+                        </div>
+
+                        <div class="card pixel-border space-y-4" style="font-size: 10px; line-height: 1.7;">
+                            <h2 class="font-bold" style="font-size: 0.875rem;">▶ モチツケ！！ v2 ノ ツカイカタ</h2>
+                            
+                            <section class="space-y-1">
+                                <p class="text-yellow font-bold">【コンセプト】</p>
+                                <p>アツアツノ コトバジャ ヤケドスルヨ。カッとなった言葉を臼に入れ、餅をついて時間を置くことで頭を冷やす「感情熟成ツール」です。</p>
+                            </section>
+
+                            <section class="space-y-1">
+                                <p class="text-yellow font-bold">【ツキアガリ後ノ ミナオシ】</p>
+                                <p>時間が経つと「当時の言葉」と向き合えます。冷静になった自分で書き直してXへ出すか、そのまま「食べて消す（消化する）」かを選べます。</p>
+                            </section>
+
+                            <section class="space-y-1" style="background: #212f33; padding: 0.75rem; border: 1px solid #000;">
+                                <p class="text-yellow font-bold">【プライバシー・ツウチ について】</p>
+                                <p>・書いた文章はすべてお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーへは一切送信されません。</p>
+                                <p>・ブラウザの仕様上、アプリを閉じている間のプッシュ通知は届きません。時間が経ったらまたアプリを開いて様子を見に来てください。</p>
+                            </section>
+
+                            ${linksHtml.length > 0 ? `
+                                <div class="space-y-2" style="padding-top: 0.75rem; border-top: 2px solid #000;">
+                                    <p class="text-yellow font-bold">ウンエイ・オトイアワセ</p>
+                                    ${linksHtml.join('')}
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // メイン画面の再描画
+            function renderMain() {
+                updateNavUI();
+                const container = document.getElementById('main-content');
+                if (state.activeTab === 'shikomi') {
+                    renderShikomi(container);
+                } else if (state.activeTab === 'usu') {
+                    renderUsu(container);
+                } else if (state.activeTab === 'kiroku') {
+                    renderKiroku(container);
+                }
+            }
+
+            function switchTab(tabName) {
+                state.activeTab = tabName;
+                renderMain();
+            }
+
+            // モーダル制御
+            function openEatenModal() {
+                const modal = document.getElementById('eaten-modal');
+                document.getElementById('modal-icon').innerHTML = getSvgKagamimochi();
+                document.getElementById('modal-report-text').textContent = state.eatenReport;
+                modal.style.display = 'flex';
+            }
+
+            function closeEatenModal() {
+                document.getElementById('eaten-modal').style.display = 'none';
+                state.eatenReport = null;
+            }
+
+            // --- 初期化とタイマー起動 ---
+            function init() {
+                loadFromStorage();
+
+                document.getElementById('header-icon-left').innerHTML = getSvgKagamimochi();
+                document.getElementById('header-icon-right').innerHTML = getSvgKagamimochi();
+
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        switchTab(btn.dataset.tab);
+                    });
+                });
+
+                document.getElementById('btn-share-eaten').addEventListener('click', () => {
+                    if (state.eatenReport) {
+                        window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(state.eatenReport)}`, '_blank');
+                    }
+                    closeEatenModal();
+                });
+                document.getElementById('btn-close-modal').addEventListener('click', closeEatenModal);
+
+                renderMain();
+
+                // 1秒ごとのタイマー更新（熟成カウントダウン＆完了検知）
+                setInterval(() => {
+                    const prevReadyCount = state.mochis.filter(m => state.now >= m.unlockAt).length;
+                    state.now = Date.now();
+                    const newReadyCount = state.mochis.filter(m => state.now >= m.unlockAt).length;
+
+                    updateNavUI();
+
+                    if (state.activeTab === 'usu') {
+                        if (prevReadyCount !== newReadyCount) {
+                            renderMain();
+                        } else {
+                            state.mochis.forEach(m => {
+                                if (state.now < m.unlockAt) {
+                                    const remEl = document.querySelector(`[data-rem-id="${m.id}"]`);
+                                    if (remEl) remEl.textContent = getRemainingText(m.unlockAt);
+                                }
+                            });
+                        }
+                    }
+                }, 1000);
+
+                // 0.6秒ごとの餅つきアニメーション切替
+                setInterval(() => {
+                    if (state.activeTab === 'usu') {
+                        state.isPounding = !state.isPounding;
+                        const activeCharId = state.mochis.length > 0 ? (state.mochis[0].charId || state.character) : state.character;
+                        const spriteEl = document.getElementById('usu-char-sprite');
+                        const shoutEl = document.getElementById('usu-shout-text');
+                        if (spriteEl) {
+                            spriteEl.innerHTML = getSvgCharacter(activeCharId, 128, state.isPounding);
+                        }
+                        if (shoutEl) {
+                            shoutEl.textContent = state.isPounding
+                                ? (activeCharId === 'shokunin' ? 'ソーレ！' : 'ヨイショー！')
+                                : 'ペッタン...';
+                        }
+                    }
+                }, 600);
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
