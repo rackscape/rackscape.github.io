@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>モチツケ！！ v2</title>
     <style>
         /* リセット・ベーススタイル（外部CDN・外部フォント依存ゼロ） */
@@ -26,13 +26,14 @@
         /* レイアウトコンテナ */
         .app-container {
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
             max-width: 28rem; /* max-w-md (448px) */
             margin: 0 auto;
             background-color: #33474d;
             position: relative;
-            overflow: hidden;
+            overflow-x: hidden;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
             border-left: 4px solid #000;
             border-right: 4px solid #000;
@@ -53,6 +54,7 @@
             align-items: center;
             justify-content: center;
             text-decoration: none;
+            min-height: 44px;
         }
         .pixel-btn:active:not(:disabled) {
             transform: translate(2px, 2px);
@@ -102,7 +104,7 @@
             flex: 1;
             padding: 1rem;
             overflow-y: auto;
-            padding-bottom: 6rem;
+            padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
         }
 
         /* カード・ボックス */
@@ -159,10 +161,11 @@
             color: #fff;
             outline: none;
             resize: none;
-            font-size: 0.875rem;
+            font-size: 1rem;
             line-height: 1.6;
             font-family: inherit;
             margin-bottom: 1rem;
+            scroll-margin-bottom: 120px;
         }
         textarea.pixel-textarea::placeholder {
             color: #819ca5;
@@ -176,8 +179,9 @@
             color: #fff;
             outline: none;
             resize: none;
-            font-size: 0.875rem;
+            font-size: 1rem;
             font-family: inherit;
+            scroll-margin-bottom: 120px;
         }
 
         /* レンジスライダー */
@@ -186,22 +190,22 @@
             appearance: none;
             width: 100%;
             background: #212f33;
-            height: 8px;
+            height: 10px;
             border: 2px solid #000;
-            margin: 0.5rem 0;
+            margin: 0.75rem 0;
         }
         input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
-            width: 16px;
-            height: 16px;
+            width: 28px;
+            height: 28px;
             background: #ffcc00;
             border: 2px solid #000;
             cursor: pointer;
         }
         input[type="range"]::-moz-range-thumb {
-            width: 16px;
-            height: 16px;
+            width: 28px;
+            height: 28px;
             background: #ffcc00;
             border: 2px solid #000;
             border-radius: 0;
@@ -213,6 +217,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 0.25rem 0.5rem;
         }
         .text-yellow { color: #ffcc00; }
         .text-muted { color: #819ca5; }
@@ -226,6 +232,8 @@
         .font-bold { font-weight: bold; }
         .text-center { text-align: center; }
         .w-full { width: 100%; }
+        .pt-1 { padding-top: 0.25rem; }
+        .mt-1 { margin-top: 0.25rem; }
         .mt-2 { margin-top: 0.5rem; }
         .mt-3 { margin-top: 0.75rem; }
         .mt-4 { margin-top: 1rem; }
@@ -234,6 +242,7 @@
         .mb-2 { margin-bottom: 0.5rem; }
         .mb-3 { margin-bottom: 0.75rem; }
         .mb-4 { margin-bottom: 1rem; }
+        .space-y-1 > * + * { margin-top: 0.25rem; }
         .space-y-2 > * + * { margin-top: 0.5rem; }
         .space-y-3 > * + * { margin-top: 0.75rem; }
         .space-y-4 > * + * { margin-top: 1rem; }
@@ -271,10 +280,14 @@
             line-height: 1.6;
         }
         .edit-placeholder {
-            padding: 0.5rem;
+            min-height: 44px;
+            padding: 0.75rem;
+            display: flex;
+            align-items: center;
             background-color: #182225;
             border: 1px dashed #819ca5;
-            font-size: 10px;
+            font-size: 11px;
+            line-height: 1.4;
             color: #819ca5;
             cursor: pointer;
         }
@@ -310,7 +323,8 @@
             background-color: #212f33;
             border-top: 4px solid #000;
             display: flex;
-            height: 4rem;
+            height: calc(4rem + env(safe-area-inset-bottom, 0px));
+            padding-bottom: env(safe-area-inset-bottom, 0px);
             z-index: 50;
         }
         .nav-btn {
@@ -344,8 +358,10 @@
             background-color: #e64a19;
             color: #fff;
             font-size: 9px;
-            width: 1rem;
+            min-width: 1.125rem;
+            width: auto;
             height: 1rem;
+            padding: 0 3px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -363,12 +379,15 @@
             align-items: center;
             justify-content: center;
             padding: 1rem;
+            overflow-y: auto;
         }
         .modal-box {
             background-color: #33474d;
             width: 100%;
             max-width: 24rem;
-            padding: 1.5rem;
+            max-height: calc(100dvh - 2rem);
+            overflow-y: auto;
+            padding: 1.25rem;
             text-align: center;
         }
         .report-preview {
@@ -380,6 +399,29 @@
             color: #e0e0e0;
             white-space: pre-wrap;
             word-break: break-word;
+        }
+
+        /* モバイル小型画面最適化（448px以下 / iPhone SE 375px等） */
+        @media (max-width: 448px) {
+            .app-container {
+                border-left: none;
+                border-right: none;
+            }
+            main {
+                padding: 0.75rem;
+                padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+            }
+            .card {
+                padding: 0.875rem;
+            }
+        }
+
+        /* ソフトウェアキーボード展開時のレイアウト調整 */
+        body.keyboard-open nav.bottom-nav {
+            display: none;
+        }
+        body.keyboard-open main {
+            padding-bottom: 2rem;
         }
     </style>
 </head>
@@ -442,6 +484,7 @@
             // localStorage キー
             const STORAGE_KEY_MOCHIS = "mochitsuke_v2_mochis";
             const STORAGE_KEY_STATS = "mochitsuke_v2_stats";
+            const VALID_CHARS = ['rabbit', 'shokunin', 'osumo'];
 
             // 熟成レベル定義（最短をアンガーマネジメントの6秒に設定、時間順）
             const LEVELS = [
@@ -467,17 +510,90 @@
                 editingMap: {},
                 eatenReport: null
             };
+            let isTextareaFocused = false;
+
+            // --- 安全な localStorage アクセスとスキーマ検証 ---
+            function safeStorageGet(key) {
+                try {
+                    const storage = window.localStorage;
+                    if (!storage) return null;
+                    return storage.getItem(key);
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function safeStorageSet(key, value) {
+                try {
+                    const storage = window.localStorage;
+                    if (!storage) return false;
+                    storage.setItem(key, value);
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            function toNonNegInt(val) {
+                if (typeof val !== 'number' && (typeof val !== 'string' || val.trim() === '')) {
+                    return 0;
+                }
+                const n = Number(val);
+                if (!Number.isFinite(n) || n < 0) return 0;
+                return Math.floor(n);
+            }
+
+            function normalizeMochis(raw) {
+                if (!Array.isArray(raw)) return [];
+                const result = [];
+                for (let i = 0; i < raw.length; i++) {
+                    const item = raw[i];
+                    if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+                    if (typeof item.id !== 'string' || item.id.length === 0) continue;
+                    if (typeof item.content !== 'string') continue;
+                    if (!Number.isFinite(item.createdAt) || !Number.isFinite(item.unlockAt)) continue;
+                    result.push({
+                        id: item.id,
+                        content: item.content,
+                        createdAt: item.createdAt,
+                        unlockAt: item.unlockAt,
+                        levelName: typeof item.levelName === 'string' && item.levelName ? item.levelName : 'ムシタテ',
+                        durationLabel: typeof item.durationLabel === 'string' && item.durationLabel ? item.durationLabel : '6秒',
+                        charId: VALID_CHARS.includes(item.charId) ? item.charId : 'rabbit'
+                    });
+                }
+                return result;
+            }
+
+            function normalizeStats(raw) {
+                if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+                    return { created: 0, eaten: 0, shipped: 0 };
+                }
+                return {
+                    created: toNonNegInt(raw.created),
+                    eaten: toNonNegInt(raw.eaten),
+                    shipped: toNonNegInt(raw.shipped)
+                };
+            }
 
             function loadFromStorage() {
                 try {
-                    const savedMochis = localStorage.getItem(STORAGE_KEY_MOCHIS);
-                    if (savedMochis) state.mochis = JSON.parse(savedMochis);
+                    const savedMochis = safeStorageGet(STORAGE_KEY_MOCHIS);
+                    if (savedMochis) {
+                        state.mochis = normalizeMochis(JSON.parse(savedMochis));
+                    } else {
+                        state.mochis = [];
+                    }
                 } catch (e) {
                     state.mochis = [];
                 }
                 try {
-                    const savedStats = localStorage.getItem(STORAGE_KEY_STATS);
-                    if (savedStats) state.stats = JSON.parse(savedStats);
+                    const savedStats = safeStorageGet(STORAGE_KEY_STATS);
+                    if (savedStats) {
+                        state.stats = normalizeStats(JSON.parse(savedStats));
+                    } else {
+                        state.stats = { created: 0, eaten: 0, shipped: 0 };
+                    }
                 } catch (e) {
                     state.stats = { created: 0, eaten: 0, shipped: 0 };
                 }
@@ -485,14 +601,33 @@
 
             function saveMochis() {
                 try {
-                    localStorage.setItem(STORAGE_KEY_MOCHIS, JSON.stringify(state.mochis));
+                    safeStorageSet(STORAGE_KEY_MOCHIS, JSON.stringify(state.mochis));
                 } catch (e) {}
             }
 
             function saveStats() {
                 try {
-                    localStorage.setItem(STORAGE_KEY_STATS, JSON.stringify(state.stats));
+                    safeStorageSet(STORAGE_KEY_STATS, JSON.stringify(state.stats));
                 } catch (e) {}
+            }
+
+            // --- モバイルキーボード表示補助 ---
+            function updateKeyboardClass() {
+                if (window.visualViewport) {
+                    const isKbOpen = isTextareaFocused && (window.visualViewport.height < window.innerHeight - 120);
+                    document.body.classList.toggle('keyboard-open', isKbOpen);
+                } else {
+                    document.body.classList.remove('keyboard-open');
+                }
+            }
+
+            function syncKeyboardStateAfterDomChange() {
+                const mainEl = document.getElementById('main-content');
+                const activeEl = document.activeElement;
+                if (!activeEl || activeEl.tagName !== 'TEXTAREA' || !mainEl || !mainEl.contains(activeEl)) {
+                    isTextareaFocused = false;
+                    document.body.classList.remove('keyboard-open');
+                }
             }
 
             // --- SVGドット絵生成ヘルパー ---
@@ -589,8 +724,8 @@
             }
 
             function escapeHtml(str) {
-                if (!str) return '';
-                return str
+                if (str === null || str === undefined) return '';
+                return String(str)
                     .replace(/&/g, '&amp;')
                     .replace(/</g, '&lt;')
                     .replace(/>/g, '&gt;')
@@ -623,7 +758,7 @@
                 const badge = document.getElementById('usu-badge');
                 if (readyCount > 0) {
                     badge.style.display = 'flex';
-                    badge.textContent = readyCount;
+                    badge.textContent = readyCount > 99 ? '99+' : String(readyCount);
                 } else {
                     badge.style.display = 'none';
                 }
@@ -700,7 +835,9 @@
 
                 const slider = document.getElementById('aging-slider');
                 slider.addEventListener('input', (e) => {
-                    state.agingLevel = parseInt(e.target.value, 10);
+                    const idx = parseInt(e.target.value, 10);
+                    if (Number.isNaN(idx) || idx < 0 || idx >= LEVELS.length) return;
+                    state.agingLevel = idx;
                     const lv = LEVELS[state.agingLevel];
                     document.getElementById('slider-label').textContent = lv.label;
                     document.getElementById('slider-name').textContent = lv.name;
@@ -713,7 +850,7 @@
                     const currentNow = Date.now();
                     state.now = currentNow; // 投入直後の1秒ラグを防ぐため現在時刻を即座にリフレッシュ
                     const newMochi = {
-                        id: currentNow.toString(),
+                        id: `${currentNow}_${Math.random().toString(36).slice(2, 8)}`,
                         content: state.inputText,
                         createdAt: currentNow,
                         unlockAt: currentNow + (lv.seconds * 1000),
@@ -727,6 +864,204 @@
                     saveMochis();
                     saveStats();
                     switchTab('usu');
+                });
+            }
+
+            // ② ウス画面：個別カード生成・バインド・非破壊更新
+            function buildMochiCardHtml(m, isReady) {
+                const escapedId = escapeHtml(m.id);
+                if (isReady) {
+                    const editState = state.editingMap[m.id] || { isEditing: false, text: m.content };
+                    const finalText = editState.isEditing ? editState.text : m.content;
+                    const isShipDisabled = !finalText.trim();
+                    const rewriteSection = editState.isEditing
+                        ? `<textarea class="edit-textarea" data-edit-id="${escapedId}">${escapeHtml(editState.text)}</textarea>`
+                        : `<div class="edit-placeholder" data-start-edit="${escapedId}">＋ タップシテ カキナオス（オチツイタ ブンショウ ニ スル）</div>`;
+
+                    return `
+                        <div class="dark-box pixel-border ready-card space-y-3" data-mochi-card-id="${escapedId}" data-mochi-ready="1">
+                            <div class="space-y-3">
+                                <div class="flex-between">
+                                    <span class="text-yellow font-bold" style="font-size: 0.75rem;">★ ツキアガリ！（${escapeHtml(m.durationLabel)} ケイカ）</span>
+                                    <span style="font-size: 9px; background: #4a636b; padding: 1px 4px; border: 1px solid #000;">${escapeHtml(m.levelName)}</span>
+                                </div>
+
+                                <div>
+                                    <p class="text-muted mb-1" style="font-size: 9px;">【トウジ ノ コトバ】</p>
+                                    <div class="saved-content-box">${escapeHtml(m.content)}</div>
+                                </div>
+
+                                <div>
+                                    <p class="text-muted mb-1" style="font-size: 9px;">【イマ ノ ジブン ナラ ドウ カク？（ニンイ）】</p>
+                                    ${rewriteSection}
+                                </div>
+
+                                <div class="space-y-2 pt-1">
+                                    <button type="button" class="pixel-btn bg-yellow w-full font-bold" style="padding: 0.625rem; font-size: 0.75rem;" data-eat-id="${escapedId}">
+                                        🍽 タベテ ケス（モウ ダサナイ）
+                                    </button>
+                                    <button type="button" class="pixel-btn bg-black w-full font-bold" style="padding: 0.625rem; font-size: 0.75rem;" data-ship-id="${escapedId}" ${isShipDisabled ? 'disabled' : ''}>
+                                        📤 コノ ブンショウ ヲ Ｘ ニ シュッカ
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="dark-box pixel-border space-y-3" data-mochi-card-id="${escapedId}" data-mochi-ready="0">
+                            <div class="space-y-2">
+                                <div class="flex-between">
+                                    <span class="text-muted animate-pulse" style="font-size: 0.75rem;">ジュクセイチュウ...</span>
+                                    <span class="text-yellow font-bold" style="font-size: 0.75rem;" data-rem-id="${escapedId}">${getRemainingText(m.unlockAt)}</span>
+                                </div>
+                                <div class="darker-box text-center text-muted" style="font-size: 10px;">
+                                    [ コトバ ハ ウス ノ ナカ デ ネムッテイル... ]<br>
+                                    <span style="font-size: 9px;">※ オチツク マデ ヨミカエセマセン</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            function replaceCardElement(cardEl, mochi, isReady) {
+                const temp = document.createElement('div');
+                temp.innerHTML = buildMochiCardHtml(mochi, isReady).trim();
+                const newCardEl = temp.firstElementChild;
+                if (!newCardEl) return null;
+                cardEl.replaceWith(newCardEl);
+                bindMochiCardEvents(newCardEl);
+                return newCardEl;
+            }
+
+            function updateUsuSprite() {
+                const activeCharId = state.mochis.length > 0 ? (state.mochis[0].charId || state.character) : state.character;
+                const spriteEl = document.getElementById('usu-char-sprite');
+                const shoutEl = document.getElementById('usu-shout-text');
+                if (spriteEl) {
+                    spriteEl.innerHTML = getSvgCharacter(activeCharId, 128, state.isPounding);
+                }
+                if (shoutEl) {
+                    shoutEl.textContent = state.isPounding
+                        ? (activeCharId === 'shokunin' ? 'ソーレ！' : 'ヨイショー！')
+                        : 'ペッタン...';
+                }
+            }
+
+            function bindMochiCardEvents(cardEl) {
+                if (!cardEl) return;
+
+                const startEditEl = cardEl.querySelector('[data-start-edit]');
+                if (startEditEl) {
+                    startEditEl.addEventListener('click', () => {
+                        const id = startEditEl.getAttribute('data-start-edit');
+                        const mochi = state.mochis.find(m => m.id === id);
+                        if (!mochi) return;
+                        state.editingMap[id] = { isEditing: true, text: mochi.content };
+                        const newCardEl = replaceCardElement(cardEl, mochi, true);
+                        if (newCardEl) {
+                            const ta = newCardEl.querySelector('[data-edit-id]');
+                            if (ta) ta.focus();
+                        }
+                    });
+                }
+
+                const editTa = cardEl.querySelector('[data-edit-id]');
+                if (editTa) {
+                    editTa.addEventListener('input', (e) => {
+                        const id = editTa.getAttribute('data-edit-id');
+                        if (!state.editingMap[id]) state.editingMap[id] = { isEditing: true, text: '' };
+                        state.editingMap[id].text = e.target.value;
+                        const shipBtn = cardEl.querySelector('[data-ship-id]');
+                        if (shipBtn) {
+                            shipBtn.disabled = !e.target.value.trim();
+                        }
+                    });
+                }
+
+                const eatBtn = cardEl.querySelector('[data-eat-id]');
+                if (eatBtn) {
+                    eatBtn.addEventListener('click', () => {
+                        const id = eatBtn.getAttribute('data-eat-id');
+                        const mochi = state.mochis.find(m => m.id === id);
+                        if (!mochi) return;
+
+                        state.mochis = state.mochis.filter(m => m.id !== id);
+                        delete state.editingMap[id];
+                        state.stats.eaten += 1;
+                        saveMochis();
+                        saveStats();
+
+                        state.eatenReport = `カッとなって書いた文を、${mochi.durationLabel}餅ついて、食べました（削除）。\n#もちつけ`;
+                        openEatenModal();
+                        updateNavUI();
+                        if (state.mochis.length === 0) {
+                            renderMain();
+                        } else {
+                            cardEl.remove();
+                            updateUsuSprite();
+                            syncKeyboardStateAfterDomChange();
+                        }
+                    });
+                }
+
+                const shipBtn = cardEl.querySelector('[data-ship-id]');
+                if (shipBtn) {
+                    shipBtn.addEventListener('click', () => {
+                        const id = shipBtn.getAttribute('data-ship-id');
+                        const mochi = state.mochis.find(m => m.id === id);
+                        if (!mochi) return;
+
+                        const editState = state.editingMap[id];
+                        const finalContent = (editState && editState.isEditing) ? editState.text : mochi.content;
+                        if (!finalContent.trim()) return;
+
+                        const text = `${finalContent}\n#もちつけ`;
+                        window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+
+                        state.mochis = state.mochis.filter(m => m.id !== id);
+                        delete state.editingMap[id];
+                        state.stats.shipped += 1;
+                        saveMochis();
+                        saveStats();
+                        updateNavUI();
+                        if (state.mochis.length === 0) {
+                            renderMain();
+                        } else {
+                            cardEl.remove();
+                            updateUsuSprite();
+                            syncKeyboardStateAfterDomChange();
+                        }
+                    });
+                }
+            }
+
+            function reconcileUsuCards() {
+                const listEl = document.getElementById('usu-mochi-list');
+                if (!listEl) return;
+
+                const cardMap = new Map();
+                listEl.querySelectorAll('[data-mochi-card-id]').forEach(el => {
+                    const cid = el.getAttribute('data-mochi-card-id');
+                    if (cid) cardMap.set(cid, el);
+                });
+
+                state.mochis.forEach(m => {
+                    const cardEl = cardMap.get(m.id);
+                    if (!cardEl) return;
+                    const isReady = state.now >= m.unlockAt;
+                    const domReady = cardEl.getAttribute('data-mochi-ready') === '1';
+
+                    if (!domReady && isReady) {
+                        replaceCardElement(cardEl, m, true);
+                    } else if (!isReady) {
+                        const remEl = cardEl.querySelector('[data-rem-id]');
+                        const nextText = getRemainingText(m.unlockAt);
+                        if (remEl && remEl.textContent !== nextText) {
+                            remEl.textContent = nextText;
+                        }
+                    }
                 });
             }
 
@@ -748,60 +1083,7 @@
                         </div>
                     `;
                 } else {
-                    listHtml = state.mochis.map(m => {
-                        const isReady = state.now >= m.unlockAt;
-                        if (isReady) {
-                            const editState = state.editingMap[m.id] || { isEditing: false, text: m.content };
-                            const rewriteSection = editState.isEditing
-                                ? `<textarea class="edit-textarea" data-edit-id="${m.id}">${escapeHtml(editState.text)}</textarea>`
-                                : `<div class="edit-placeholder" data-start-edit="${m.id}">＋ タップシテ カキナオス（オチツイタ ブンショウ ニ スル）</div>`;
-
-                            return `
-                                <div class="dark-box pixel-border ready-card space-y-3">
-                                    <div class="space-y-3">
-                                        <div class="flex-between">
-                                            <span class="text-yellow font-bold" style="font-size: 0.75rem;">★ ツキアガリ！（${escapeHtml(m.durationLabel)} ケイカ）</span>
-                                            <span style="font-size: 9px; background: #4a636b; padding: 1px 4px; border: 1px solid #000;">${escapeHtml(m.levelName)}</span>
-                                        </div>
-
-                                        <div>
-                                            <p class="text-muted mb-1" style="font-size: 9px;">【トウジ ノ コトバ】</p>
-                                            <div class="saved-content-box">${escapeHtml(m.content)}</div>
-                                        </div>
-
-                                        <div>
-                                            <p class="text-muted mb-1" style="font-size: 9px;">【イマ ノ ジブン ナラ ドウ カク？（任意）】</p>
-                                            ${rewriteSection}
-                                        </div>
-
-                                        <div class="space-y-2 pt-1">
-                                            <button type="button" class="pixel-btn bg-yellow w-full font-bold" style="padding: 0.625rem; font-size: 0.75rem;" data-eat-id="${m.id}">
-                                                🍽 タベテ ケス（モウ ダサナイ）
-                                            </button>
-                                            <button type="button" class="pixel-btn bg-black w-full font-bold" style="padding: 0.625rem; font-size: 0.75rem;" data-ship-id="${m.id}">
-                                                📤 コノ ブンショウ ヲ Ｘ ニ シュッカ
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            `;
-                        } else {
-                            return `
-                                <div class="dark-box pixel-border space-y-3">
-                                    <div class="space-y-2">
-                                        <div class="flex-between">
-                                            <span class="text-muted animate-pulse" style="font-size: 0.75rem;">ジュクセイチュウ...</span>
-                                            <span class="text-yellow font-bold" style="font-size: 0.75rem;" data-rem-id="${m.id}">${getRemainingText(m.unlockAt)}</span>
-                                        </div>
-                                        <div class="darker-box text-center text-muted" style="font-size: 10px;">
-                                            [ コトバ ハ ウス ノ ナカ デ ネムッテイル... ]<br>
-                                            <span style="font-size: 9px;">※ オチツク マデ ヨミカエセマセン</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            `;
-                        }
-                    }).join('');
+                    listHtml = state.mochis.map(m => buildMochiCardHtml(m, state.now >= m.unlockAt)).join('');
                 }
 
                 container.innerHTML = `
@@ -826,64 +1108,8 @@
                     goShikomiBtn.addEventListener('click', () => switchTab('shikomi'));
                 }
 
-                container.querySelectorAll('[data-start-edit]').forEach(el => {
-                    el.addEventListener('click', () => {
-                        const id = el.dataset.startEdit;
-                        const mochi = state.mochis.find(m => m.id === id);
-                        if (mochi) {
-                            state.editingMap[id] = { isEditing: true, text: mochi.content };
-                            renderMain();
-                            const ta = container.querySelector(`[data-edit-id="${id}"]`);
-                            if (ta) ta.focus();
-                        }
-                    });
-                });
-
-                container.querySelectorAll('[data-edit-id]').forEach(ta => {
-                    ta.addEventListener('input', (e) => {
-                        const id = ta.dataset.editId;
-                        if (!state.editingMap[id]) state.editingMap[id] = { isEditing: true, text: '' };
-                        state.editingMap[id].text = e.target.value;
-                    });
-                });
-
-                container.querySelectorAll('[data-eat-id]').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const id = btn.dataset.eatId;
-                        const mochi = state.mochis.find(m => m.id === id);
-                        if (!mochi) return;
-
-                        state.mochis = state.mochis.filter(m => m.id !== id);
-                        delete state.editingMap[id];
-                        state.stats.eaten += 1;
-                        saveMochis();
-                        saveStats();
-
-                        state.eatenReport = `カッとなって書いた文を、${mochi.durationLabel}餅ついて、食べました（削除）。\n#もちつけ`;
-                        openEatenModal();
-                        renderMain();
-                    });
-                });
-
-                container.querySelectorAll('[data-ship-id]').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const id = btn.dataset.shipId;
-                        const mochi = state.mochis.find(m => m.id === id);
-                        if (!mochi) return;
-
-                        const editState = state.editingMap[id];
-                        const finalContent = (editState && editState.isEditing) ? editState.text : mochi.content;
-
-                        const text = `${finalContent}\n#もちつけ`;
-                        window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_blank');
-
-                        state.mochis = state.mochis.filter(m => m.id !== id);
-                        delete state.editingMap[id];
-                        state.stats.shipped += 1;
-                        saveMochis();
-                        saveStats();
-                        renderMain();
-                    });
+                container.querySelectorAll('[data-mochi-card-id]').forEach(cardEl => {
+                    bindMochiCardEvents(cardEl);
                 });
             }
 
@@ -937,12 +1163,12 @@
                             </section>
 
                             <section class="space-y-1">
-                                <p class="text-yellow font-bold">【ツキアガリ後ノ ミナオシ】</p>
+                                <p class="text-yellow font-bold">【ツキアガリゴ ノ ミナオシ】</p>
                                 <p>時間が経つと「当時の言葉」と向き合えます。冷静になった自分で書き直してXへ出すか、そのまま「食べて消す（消化する）」かを選べます。</p>
                             </section>
 
                             <section class="space-y-1" style="background: #212f33; padding: 0.75rem; border: 1px solid #000;">
-                                <p class="text-yellow font-bold">【プライバシー・ツウチ について】</p>
+                                <p class="text-yellow font-bold">【プライバシー・ツウチ ニ ツイテ】</p>
                                 <p>・書いた文章はすべてお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーへは一切送信されません。</p>
                                 <p>・ブラウザの仕様上、アプリを閉じている間のプッシュ通知は届きません。時間が経ったらまたアプリを開いて様子を見に来てください。</p>
                             </section>
@@ -969,9 +1195,11 @@
                 } else if (state.activeTab === 'kiroku') {
                     renderKiroku(container);
                 }
+                syncKeyboardStateAfterDomChange();
             }
 
             function switchTab(tabName) {
+                state.now = Date.now();
                 state.activeTab = tabName;
                 renderMain();
             }
@@ -991,6 +1219,7 @@
 
             // --- 初期化とタイマー起動 ---
             function init() {
+                state.now = Date.now();
                 loadFromStorage();
 
                 document.getElementById('header-icon-left').innerHTML = getSvgKagamimochi();
@@ -1004,51 +1233,65 @@
 
                 document.getElementById('btn-share-eaten').addEventListener('click', () => {
                     if (state.eatenReport) {
-                        window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(state.eatenReport)}`, '_blank');
+                        window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(state.eatenReport)}`, '_blank', 'noopener,noreferrer');
                     }
                     closeEatenModal();
                 });
                 document.getElementById('btn-close-modal').addEventListener('click', closeEatenModal);
 
+                const mainContent = document.getElementById('main-content');
+                if (mainContent) {
+                    mainContent.addEventListener('focusin', (e) => {
+                        const target = e.target;
+                        if (target && target.tagName === 'TEXTAREA') {
+                            isTextareaFocused = true;
+                            updateKeyboardClass();
+                            setTimeout(() => {
+                                if (target.isConnected && document.activeElement === target) {
+                                    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                }
+                            }, 250);
+                        }
+                    });
+                    mainContent.addEventListener('focusout', (e) => {
+                        if (e.target && e.target.tagName === 'TEXTAREA') {
+                            isTextareaFocused = false;
+                            document.body.classList.remove('keyboard-open');
+                        }
+                    });
+                }
+
+                if (window.visualViewport) {
+                    window.visualViewport.addEventListener('resize', updateKeyboardClass);
+                }
+
+                document.addEventListener('visibilitychange', () => {
+                    if (!document.hidden) {
+                        state.now = Date.now();
+                        updateNavUI();
+                        if (state.activeTab === 'usu') {
+                            reconcileUsuCards();
+                        }
+                    }
+                });
+
                 renderMain();
 
-                // 1秒ごとのタイマー更新（熟成カウントダウン＆完了検知）
+                // 500msごとのタイマー更新（6秒カウントダウンの取りこぼし防止＆非破壊完了反映）
                 setInterval(() => {
-                    const prevReadyCount = state.mochis.filter(m => state.now >= m.unlockAt).length;
                     state.now = Date.now();
-                    const newReadyCount = state.mochis.filter(m => state.now >= m.unlockAt).length;
-
                     updateNavUI();
 
                     if (state.activeTab === 'usu') {
-                        if (prevReadyCount !== newReadyCount) {
-                            renderMain();
-                        } else {
-                            state.mochis.forEach(m => {
-                                if (state.now < m.unlockAt) {
-                                    const remEl = document.querySelector(`[data-rem-id="${m.id}"]`);
-                                    if (remEl) remEl.textContent = getRemainingText(m.unlockAt);
-                                }
-                            });
-                        }
+                        reconcileUsuCards();
                     }
-                }, 1000);
+                }, 500);
 
                 // 0.6秒ごとの餅つきアニメーション切替
                 setInterval(() => {
                     if (state.activeTab === 'usu') {
                         state.isPounding = !state.isPounding;
-                        const activeCharId = state.mochis.length > 0 ? (state.mochis[0].charId || state.character) : state.character;
-                        const spriteEl = document.getElementById('usu-char-sprite');
-                        const shoutEl = document.getElementById('usu-shout-text');
-                        if (spriteEl) {
-                            spriteEl.innerHTML = getSvgCharacter(activeCharId, 128, state.isPounding);
-                        }
-                        if (shoutEl) {
-                            shoutEl.textContent = state.isPounding
-                                ? (activeCharId === 'shokunin' ? 'ソーレ！' : 'ヨイショー！')
-                                : 'ペッタン...';
-                        }
+                        updateUsuSprite();
                     }
                 }, 600);
             }
