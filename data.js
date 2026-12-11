@@ -24,6 +24,12 @@ const WHATS_NEW = [
 
 // studio の作品・リンク集（アプリ、動画、note記事など）
 const STUDIO_ITEMS = [
+{
+  title: "生成AIに頼んで、ガジェットシンセ3台まとめてみた",
+  desc: "MicroJam Mini の制作記。何台でもマシンをつないで同期ジャムする仕組み、公開前チェックで見つけたバグ、演奏動画を撮りながら直した話。",
+  url: "https://note.com/rich_pipit1325/n/n644fe0e05543",
+  tag: "note",
+},
  {
   title: "MicroJam Mini",
   desc: "生成AIに指示して作った、ブラウザでそのまま弾ける手のひらスタジオ。ビート、コード、リードの3種のマシンを何台でも連結してジャムできます。無料・非公式のファンメイドです。",
