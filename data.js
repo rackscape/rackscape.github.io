@@ -4,6 +4,7 @@
 
 // What's New（トップページと各ページ下部に表示）
 const WHATS_NEW = [
+ { date: "2026-12-16", label: "note", text: "「『理想の本棚。』特集みたいなのが自分でもできないかなって。」を公開しました。", url: "https://note.com/rich_pipit1325/n/nc305e9cb5db3" },
  { date: "2026-12-11", label: "note", text: "「生成AIに頼んで、ガジェットシンセ3台まとめてみた」を公開しました。", url: "https://note.com/rich_pipit1325/n/n644fe0e05543" },
  { date: "2026-12-07", label: "note", text: "「コード進行は選ぶだけ ― MicroJam Mini CHORD編」を公開しました。", url: "https://note.com/rich_pipit1325/n/naf9911f4230f" },
  { date: "2026-12-03", label: "note", text: "「これだけでもいいんじゃない？-MicroJam Mini BEATS編」を公開しました。", url: "https://note.com/rich_pipit1325/n/n05f6d121464d" },
