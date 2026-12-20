@@ -4,6 +4,7 @@
 
 // What's New（トップページと各ページ下部に表示）
 const WHATS_NEW = [
+ { date: "2026-12-21", label: "web app", text: "ビンテージなリズムボックス「rhythm cabinet」を公開しました。34種類のプリセットリズムがブラウザで鳴ります。", url: "app/rhythm-cabinet/" },
  { date: "2026-12-16", label: "note", text: "「『理想の本棚。』特集みたいなのが自分でもできないかなって。」を公開しました。", url: "https://note.com/rich_pipit1325/n/nc305e9cb5db3" },
  { date: "2026-12-11", label: "note", text: "「生成AIに頼んで、ガジェットシンセ3台まとめてみた」を公開しました。", url: "https://note.com/rich_pipit1325/n/n644fe0e05543" },
  { date: "2026-12-07", label: "note", text: "「コード進行は選ぶだけ ― MicroJam Mini CHORD編」を公開しました。", url: "https://note.com/rich_pipit1325/n/naf9911f4230f" },
@@ -26,6 +27,12 @@ const WHATS_NEW = [
 // studio の作品・リンク集（アプリ、動画、note記事など）
 const STUDIO_ITEMS = [
 {
+  title: "rhythm cabinet",
+  desc: "生成AIに指示して作った、ブラウザでそのまま鳴るビンテージなリズムボックス。ROCKからENKAまで34種類のプリセット、16ステップの書き換え、MIDI／WAV書き出し付き。無料・非公式のファンメイドです。",
+  url: "app/rhythm-cabinet/",
+  tag: "web app",
+},
+ {
   title: "生成AIに頼んで、ガジェットシンセ3台まとめてみた",
   desc: "MicroJam Mini の制作記。何台でもマシンをつないで同期ジャムする仕組み、公開前チェックで見つけたバグ、演奏動画を撮りながら直した話。",
   url: "https://note.com/rich_pipit1325/n/n644fe0e05543",
