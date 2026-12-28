@@ -4,6 +4,7 @@
 
 // What's New（トップページと各ページ下部に表示）
 const WHATS_NEW = [
+ { date: "2026-12-28", label: "note", text: "「生成AIに指示するだけでシンセのWebアプリができちゃった。2026年に作った3台まとめ」を公開しました。", url: "https://note.com/rich_pipit1325/n/n0d465c73137b" },
  { date: "2026-12-21", label: "note", text: "「リズムは選ぶだけ ― rhythm cabinet」を公開しました。", url: "https://note.com/rich_pipit1325/n/n06ecc5b1dcb3" },
  { date: "2026-12-21", label: "web app", text: "ビンテージなリズムボックス「rhythm cabinet」を公開しました。34種類のプリセットリズムがブラウザで鳴ります。", url: "app/rhythm-cabinet/" },
  { date: "2026-12-16", label: "note", text: "「『理想の本棚。』特集みたいなのが自分でもできないかなって。」を公開しました。", url: "https://note.com/rich_pipit1325/n/nc305e9cb5db3" },
